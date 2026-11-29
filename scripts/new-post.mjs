@@ -103,7 +103,7 @@ async function main() {
     '1. a numbered list item',
     '2. another item',
     '',
-    '[A link to another store](/bookstores/boulder-bookstore)',
+    '[A link to another store](/bookstores/boulder-bookstore/)',
     '[A link to an outside site](https://www.denverpost.com/)',
     '',
     '> A blockquote, good for pulling out a quote.',

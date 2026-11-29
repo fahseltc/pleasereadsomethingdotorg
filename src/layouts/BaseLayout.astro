@@ -1,5 +1,5 @@
 ---
-import { withBase } from '../lib/url';
+import { withBase, withTrailingSlash } from '../lib/url';
 import { serializeJsonLd } from '../lib/jsonld';
 import '../styles/tokens.css';
 import '../styles/themes/classic.css';
@@ -14,9 +14,11 @@ interface Props {
   ogType?: 'website' | 'article';
   /** schema.org JSON-LD object(s); see src/lib/jsonld.ts. */
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+  /** Ask search engines not to index this page (e.g. the 404 page). Also drops the canonical tag. */
+  noindex?: boolean;
 }
 
-const { title, description, image, ogType = 'website', jsonLd } = Astro.props;
+const { title, description, image, ogType = 'website', jsonLd, noindex = false } = Astro.props;
 const jsonLdItems = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 const siteName = 'Please Read Something';
 const fullTitle = title === siteName ? title : `${title} — ${siteName}`;
@@ -26,7 +28,9 @@ const fullTitle = title === siteName ? title : `${title} — ${siteName}`;
 const DEFAULT_DESCRIPTION =
   'Independent bookstore and library reviews, a map, and upcoming book events for Denver and Colorado\'s Front Range.';
 const metaDescription = description || DEFAULT_DESCRIPTION;
-const canonicalPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
+// Canonical uses the trailing-slash form: GitHub Pages 301-redirects "/x" to
+// "/x/", and a canonical pointing at a redirect makes Google skip the page.
+const canonicalPath = withTrailingSlash(Astro.url.pathname.replace(/\/+$/, '') || '/');
 const canonicalUrl = new URL(canonicalPath, Astro.site ?? Astro.url).href;
 const shareImage = new URL(image ?? '/images/logos/round-logo-yellow.png', Astro.site ?? Astro.url).href;
 
@@ -81,7 +85,7 @@ function isActive(href: string) {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={metaDescription} />
-    <link rel="canonical" href={canonicalUrl} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonicalUrl} />}
     <meta property="og:site_name" content={siteName} />
     <meta property="og:type" content={ogType} />
     <meta property="og:title" content={fullTitle} />
