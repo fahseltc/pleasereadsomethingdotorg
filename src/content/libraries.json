@@ -809,5 +809,25 @@
       "Loveland Public Library"
     ],
     "enabled": true
+  },
+  {
+    "id": "tallyns-reach-library",
+    "name": "Tallyn's Reach Library",
+    "image": "/images/libraries/tallynsreach.jpg",
+    "address": "23911 East Arapahoe Road Aurora, CO 80016",
+    "lat": 39.58978,
+    "lng": -104.70876,
+    "review": "The library with the best power tool rentals and plant exchange.",
+    "tags": [
+      "Library",
+      "Power tools",
+      "children"
+    ],
+    "website": "https://www.auroragov.org/things_to_do/aurora_public_library/locations___hours",
+    "mapsLink": "https://www.google.com/maps/search/?api=1&query=Tallyn's%20Reach%20Library%2C%2023911%20East%20Arapahoe%20Road%20Aurora%2C%20CO%2080016",
+    "sourceAliases": [
+      "Tallyn's Reach Library"
+    ],
+    "enabled": true
   }
 ]
