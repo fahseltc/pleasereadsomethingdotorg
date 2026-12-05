@@ -8,6 +8,7 @@ import { snippet } from '../../lib/seo';
 import { imageSize, isPhoto } from '../../lib/images';
 import { placeJsonLd, breadcrumbJsonLd, eventJsonLd } from '../../lib/jsonld';
 import { upcomingEventsForStore } from '../../lib/events';
+import SoldOutBadge from '../../components/SoldOutBadge.astro';
 import NearbyStores from '../../components/NearbyStores.astro';
 import { nearbyStores } from '../../lib/nearby';
 import { LIBRARY_COLOR } from '../../lib/map-colors';
@@ -159,6 +160,7 @@ const ld = [
                 ) : (
                   e.title
                 )}
+                {e.soldOut === true && <>{' '}<SoldOutBadge event={e} /></>}
                 <span class="muted small">
                   {' '}
                   —{' '}

@@ -8,6 +8,7 @@ import {
   type AggregatorEvent,
 } from '../lib/events';
 import { withBase } from '../lib/url';
+import SoldOutBadge from '../components/SoldOutBadge.astro';
 
 // All upcoming book events across the Front Range, soonest first. Capped so the
 // page stays reasonable even with a large feed. Events come from the
@@ -117,6 +118,7 @@ const ld = [
                         ) : (
                           <span class="event-name">{e.title}</span>
                         )}
+                        <SoldOutBadge event={e} />
                       </p>
                       <p class="small muted event-meta">
                         {formatTime(e) && <>{formatTime(e)}</>}

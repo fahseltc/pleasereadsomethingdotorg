@@ -4,6 +4,7 @@ import { siteJsonLd } from '../lib/jsonld';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Map, { type MapPin } from '../components/Map.astro';
 import { allUpcomingEvents } from '../lib/events';
+import SoldOutBadge from '../components/SoldOutBadge.astro';
 import { BOOKSHOP_SHOP_URL } from '../lib/affiliate';
 import { withBase } from '../lib/url';
 import { BOOKSTORE_COLOR, LIBRARY_COLOR } from '../lib/map-colors';
@@ -94,6 +95,7 @@ const ld = siteJsonLd();
               ) : (
                 <strong>{e.title}</strong>
               )}
+              {e.soldOut === true && <>{' '}<SoldOutBadge event={e} /></>}
               {e.location && <span class="muted small"> · {e.location}</span>}
             </li>
           ))}

@@ -26,6 +26,10 @@ export interface AggregatorEvent {
   location?: string;
   url?: string;
   source?: string;
+  /** true = full / sold out, false = open, null/absent = the source doesn't say. */
+  soldOut?: boolean | null;
+  /** Open seats/spots when the source gives a count, else null/absent. */
+  seatsRemaining?: number | null;
 }
 
 interface EventsFile {

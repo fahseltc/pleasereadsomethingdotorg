@@ -1,0 +1,16 @@
+---
+/**
+ * "Sold out" pill for an event the aggregator marks soldOut: true (full, or
+ * tickets gone). Renders nothing when the event is open or the source doesn't
+ * report availability.
+ */
+import type { AggregatorEvent } from '../lib/events';
+
+interface Props {
+  event: AggregatorEvent;
+}
+
+const { event } = Astro.props;
+---
+
+{event.soldOut === true && <span class="sold-out">Sold out</span>}
