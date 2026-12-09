@@ -10,7 +10,7 @@ import { placeJsonLd, breadcrumbJsonLd, eventJsonLd } from '../../lib/jsonld';
 import YouTube from '../../components/YouTube.astro';
 import NearbyStores from '../../components/NearbyStores.astro';
 import { nearbyStores } from '../../lib/nearby';
-import { upcomingEventsForStore } from '../../lib/events';
+import { upcomingEventsForStore, eventClickAttrs } from '../../lib/events';
 import SoldOutBadge from '../../components/SoldOutBadge.astro';
 import { BOOKSTORE_COLOR } from '../../lib/map-colors';
 
@@ -155,7 +155,7 @@ const ld = [
             {events.map((e) => (
               <li>
                 {e.url ? (
-                  <a href={e.url} target="_blank" rel="noopener noreferrer">
+                  <a href={e.url} {...eventClickAttrs(e, 'store')} target="_blank" rel="noopener noreferrer">
                     {e.title}
                   </a>
                 ) : (

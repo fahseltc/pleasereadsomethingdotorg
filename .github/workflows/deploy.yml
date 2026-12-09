@@ -4,6 +4,25 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      crawl_events:
+        description: 'Re-crawl events with book-events-aggregator'
+        type: boolean
+        default: true
+  # Daily rebuild. The site is static, so "upcoming events only" is decided at
+  # build time; without this, past events stay listed until the next publish.
+  # Only every CRAWL_EVERY_DAYS-th scheduled run re-crawls the aggregator (see
+  # the "Decide whether to crawl" step); the other days just rebuild with the
+  # most recent events we have.
+  # 09:00 UTC = 2-3am in Denver. (GitHub may run scheduled jobs a bit late, and
+  # pauses schedules after 60 days with no commits to the repo.)
+  schedule:
+    - cron: '0 9 * * *'
+
+env:
+  # How often the nightly build re-crawls events (pushes always crawl; manual
+  # runs crawl unless the checkbox is unticked).
+  CRAWL_EVERY_DAYS: 3
 
 permissions:
   contents: read
@@ -42,7 +61,37 @@ jobs:
       # be slow or flaky (sites down, bot-blocked, timeouts). If anything fails,
       # we fall back to the events.json already committed in this repo and still
       # build + deploy. A flaky bookstore site must never break the site deploy.
+      #
+      # Crawling is slow and hits other people's sites, so it doesn't run every
+      # night: scheduled runs crawl only every CRAWL_EVERY_DAYS days (counted
+      # from a fixed point, so it's steady across months and years). Pushes
+      # (npm run publish) always crawl; manual runs crawl unless unticked.
+      - name: Decide whether to crawl events
+        id: crawl
+        run: |
+          case "${{ github.event_name }}" in
+            schedule)
+              day=$(( $(date -u +%s) / 86400 ))
+              if [ $(( day % CRAWL_EVERY_DAYS )) -eq 0 ]; then run=true; else run=false; fi ;;
+            workflow_dispatch)
+              run="${{ inputs.crawl_events }}" ;;
+            *)
+              run=true ;;
+          esac
+          echo "run=$run" >> "$GITHUB_OUTPUT"
+          echo "Crawl events this run: $run (${{ github.event_name }})"
+
+      # The crawl's output is never committed, so we keep the latest one in the
+      # Actions cache. Non-crawl builds (and failed crawls) reuse it.
+      - name: Restore last crawled events
+        uses: actions/cache/restore@v4
+        with:
+          path: .events-cache/events.json
+          key: events-json-${{ github.run_id }}
+          restore-keys: events-json-
+
       - name: Check out book-events-aggregator
+        if: steps.crawl.outputs.run == 'true'
         uses: actions/checkout@v5
         continue-on-error: true
         with:
@@ -51,6 +100,7 @@ jobs:
 
       - name: Install aggregator deps + headless browser
         id: agg_setup
+        if: steps.crawl.outputs.run == 'true'
         continue-on-error: true
         working-directory: book-events-aggregator
         run: |
@@ -66,9 +116,42 @@ jobs:
         run: npm run pipeline
 
       - name: Sync filtered events into the site
+        id: agg_sync
         if: steps.agg_run.outcome == 'success'
         continue-on-error: true
         run: npm run sync:events -- --from book-events-aggregator/output/events-filtered.json
+
+      # Fresh crawl succeeded: remember it for the next non-crawl nights.
+      - name: Stash crawled events for later builds
+        if: steps.agg_sync.outcome == 'success'
+        run: |
+          mkdir -p .events-cache
+          cp src/data/events.json .events-cache/events.json
+
+      - name: Save crawled events to cache
+        if: steps.agg_sync.outcome == 'success'
+        uses: actions/cache/save@v4
+        with:
+          path: .events-cache/events.json
+          key: events-json-${{ github.run_id }}
+
+      # No fresh crawl (skipped or failed): use whichever is newer, the cached
+      # crawl or the events.json committed by the last publish (by generatedAt).
+      - name: Use newest saved events
+        if: steps.agg_sync.outcome != 'success'
+        run: |
+          node -e "
+            const fs = require('fs');
+            const site = 'src/data/events.json', cached = '.events-cache/events.json';
+            if (!fs.existsSync(cached)) { console.log('No cached crawl; using committed events.json'); process.exit(0); }
+            const when = (f) => { try { return Date.parse(JSON.parse(fs.readFileSync(f, 'utf8')).generatedAt) || 0; } catch { return 0; } };
+            if (when(cached) > when(site)) {
+              fs.copyFileSync(cached, site);
+              console.log('Using cached crawl from ' + new Date(when(cached)).toISOString());
+            } else {
+              console.log('Committed events.json is newer; keeping it');
+            }
+          "
 
       - name: Configure Pages
         id: pages
@@ -92,6 +175,10 @@ jobs:
         # stays in the build; it is never written to the site. If it is missing,
         # the build keeps the last saved list.
         env:
+          # Event times in the feed are local Front Range times with no offset.
+          # Build in Denver time so "is it upcoming?" and the shown dates/times
+          # are right (the runner defaults to UTC, 6-7 hours off).
+          TZ: America/Denver
           PUBLIC_CONTACT_EMAIL: ${{ secrets.PUBLIC_CONTACT_EMAIL }}
           PUBLIC_ADMIN_EMAIL: ${{ secrets.PUBLIC_ADMIN_EMAIL }}
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}

@@ -194,5 +194,28 @@ function isActive(href: string) {
         }
       })();
     </script>
+    <script is:inline>
+      // GoatCounter: count clicks on outbound event links as custom events.
+      // Links opt in with data-gc-event (see eventClickAttrs in lib/events.ts).
+      // One delegated listener covers every page. Middle-click/ctrl-click
+      // (open in new tab) is counted too via auxclick.
+      (function () {
+        function track(e) {
+          var a = e.target && e.target.closest && e.target.closest('a[data-gc-event]');
+          if (!a) return;
+          try {
+            if (window.goatcounter && window.goatcounter.count) {
+              window.goatcounter.count({
+                path: a.getAttribute('data-gc-event'),
+                title: a.getAttribute('data-gc-title') || a.textContent.trim(),
+                event: true,
+              });
+            }
+          } catch (err) {}
+        }
+        document.addEventListener('click', track);
+        document.addEventListener('auxclick', function (e) { if (e.button === 1) track(e); });
+      })();
+    </script>
   </body>
 </html>

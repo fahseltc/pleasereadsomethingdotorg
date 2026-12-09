@@ -3,7 +3,7 @@ import { getCollection } from 'astro:content';
 import { siteJsonLd } from '../lib/jsonld';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Map, { type MapPin } from '../components/Map.astro';
-import { allUpcomingEvents } from '../lib/events';
+import { allUpcomingEvents, eventClickAttrs } from '../lib/events';
 import SoldOutBadge from '../components/SoldOutBadge.astro';
 import { BOOKSHOP_SHOP_URL } from '../lib/affiliate';
 import { withBase } from '../lib/url';
@@ -89,7 +89,7 @@ const ld = siteJsonLd();
             <li>
               <span class="muted small">{eventWhen(e.start)}</span>{' — '}
               {e.url ? (
-                <a href={e.url} target="_blank" rel="noopener noreferrer">
+                <a href={e.url} {...eventClickAttrs(e, 'home')} target="_blank" rel="noopener noreferrer">
                   <strong>{e.title}</strong>
                 </a>
               ) : (

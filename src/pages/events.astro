@@ -5,6 +5,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import {
   allUpcomingEvents,
   matchStoreForEvent,
+  eventClickAttrs,
   type AggregatorEvent,
 } from '../lib/events';
 import { withBase } from '../lib/url';
@@ -110,6 +111,7 @@ const ld = [
                           <a
                             class="event-name"
                             href={e.url}
+                            {...eventClickAttrs(e, 'events-page')}
                             target="_blank"
                             rel="noopener noreferrer"
                           >

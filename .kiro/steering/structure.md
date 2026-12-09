@@ -84,8 +84,13 @@ scripts/
   `src/data/events.json` (always resolvable) and matches events to a store by
   `sourceAliases` / name / location substring, filtered to upcoming. The flag
   `eventsFeature.disabled` is `false`; set it to `true` to hide events
-  site-wide. CI runs the aggregator before building, so events are only as
-  fresh as the last deploy (there is no scheduled rebuild yet).
+  site-wide. "Upcoming" is decided at BUILD time (static site), so
+  `deploy.yml` also runs on a daily cron (09:00 UTC) to drop past events. The
+  aggregator crawl runs on every push, on manual runs (checkbox), and on every
+  `CRAWL_EVERY_DAYS`-th (3) nightly run. CI crawl output is NOT committed; it's
+  kept in the Actions cache (`events-json-*`), and builds without a fresh crawl
+  use whichever is newer by `generatedAt`: the cache or the committed file. The Build step sets `TZ: America/Denver` because feed
+  times are local with no offset and the runner defaults to UTC.
 - **YouTube Shorts:** `npm run build` runs `scripts/sync-youtube.mjs` first. It
   calls the YouTube Data API (key from `YOUTUBE_API_KEY`) and rewrites
   `src/data/youtube-shorts.json`. If the key is missing or the API fails, it
@@ -124,7 +129,7 @@ scripts/
   (stores/libraries) and `heroImageAlt` (posts) with name/title defaults.
   Pages with a real photo pass it as `image` to BaseLayout (og:image +
   `summary_large_image`); `isPhoto()` filters out SVG placeholders.
-- **Not done yet:** a scheduled rebuild and area landing pages.
+- **Not done yet:** area landing pages.
 
 ## Cross-cutting patterns & conventions
 

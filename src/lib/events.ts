@@ -137,3 +137,28 @@ export function matchStoreForEvent(
   }
   return bestId;
 }
+
+/** Lowercase URL-safe slug for analytics paths ("Boulder Public Library" -> "boulder-public-library"). */
+function slug(s: string | undefined | null): string {
+  return (s ?? '')
+    .toLowerCase()
+    .normalize('NFKD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 60) || 'unknown';
+}
+
+/**
+ * Attributes for an outbound event link so the click is counted in GoatCounter
+ * (see the delegated listener in BaseLayout.astro). Spread onto the <a>:
+ *   <a href={e.url} {...eventClickAttrs(e, 'events-page')}>
+ * Counted as path `event-click/<source>/<title>`; `where` says which page
+ * section the click came from (events-page, home, store, library).
+ */
+export function eventClickAttrs(e: AggregatorEvent, where: string): Record<string, string> {
+  return {
+    'data-gc-event': `event-click/${slug(e.source)}/${slug(e.title)}`,
+    'data-gc-title': `Event: ${e.title}${e.source ? ` (${e.source})` : ''} [from ${where}]`,
+  };
+}

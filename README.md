@@ -252,8 +252,11 @@ enabled.**
 `npm run sync:events` copies the aggregator's `output/events.json` into
 `src/data/events.json`, and CI does the same before each deploy. Events are
 matched to a store by its `sourceAliases` (plus the store name/address
-appearing in the event). Events only refresh when the site is rebuilt, by a
-publish or a manual workflow run.
+appearing in the event). The site rebuilds itself every night (about 2-3am
+Denver time), which drops past events, so you don't need to publish just to
+keep events current. New events are crawled every 3rd night (change
+`CRAWL_EVERY_DAYS` in `.github/workflows/deploy.yml`), and also on every
+publish or manual workflow run.
 
 A single feature flag in `src/lib/events.ts` can hide events everywhere:
 
