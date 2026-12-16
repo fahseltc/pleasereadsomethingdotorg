@@ -585,7 +585,7 @@
     "address": "221 Perry St Ecclesia Market Castle Rock, CO 80104",
     "lat": 39.372133,
     "lng": -104.858996,
-    "review": "bookstore in an amzing thrid space.",
+    "review": "bookstore in an amazing thrid space.",
     "tags": [
       "events"
     ],
@@ -594,7 +594,7 @@
     "sourceAliases": [
       "Sudden Fiction Books"
     ],
-    "enabled": false
+    "enabled": true
   },
   {
     "id": "alpenglow-books-gifts",
