@@ -577,5 +577,42 @@
     ],
     "youtube": "https://www.youtube.com/shorts/LcEtBy1m8WE",
     "enabled": true
+  },
+  {
+    "id": "sudden-fiction-books",
+    "name": "Sudden Fiction Books",
+    "image": "/images/bookstores/suddenfiction.jpg",
+    "address": "221 Perry St Ecclesia Market Castle Rock, CO 80104",
+    "lat": 39.372133,
+    "lng": -104.858996,
+    "review": "bookstore in an amzing thrid space.",
+    "tags": [
+      "events"
+    ],
+    "website": "https://suddenfictionbooks.com/",
+    "mapsLink": "https://www.google.com/maps/search/?api=1&query=Sudden%20Fiction%20Books%2C%20221%20Perry%20St%20Ecclesia%20Market%20Castle%20Rock%2C%20CO%2080104-2418",
+    "sourceAliases": [
+      "Sudden Fiction Books"
+    ],
+    "enabled": false
+  },
+  {
+    "id": "alpenglow-books-gifts",
+    "name": "Alpenglow Books & Gifts",
+    "image": "/images/bookstores/alpenglow.jpg",
+    "address": "720 Grand Avenue, Glenwood Springs, Colorado 81601",
+    "lat": 39.54754,
+    "lng": -107.32459,
+    "review": "An excellent selection of books with gift shop attetched.",
+    "tags": [
+      "books",
+      "gifts"
+    ],
+    "website": "https://alpenglowbooks.com/",
+    "mapsLink": "https://www.google.com/maps/search/?api=1&query=Alpenglow%20Books%20%26%20Gifts%2C%20720%20Grand%20Avenue%2C%20Glenwood%20Springs%2C%20Colorado%2081601",
+    "sourceAliases": [
+      "Alpenglow Books & Gifts"
+    ],
+    "enabled": true
   }
 ]
