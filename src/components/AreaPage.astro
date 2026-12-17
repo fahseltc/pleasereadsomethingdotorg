@@ -14,7 +14,7 @@ import { withBase } from '../lib/url';
 import { BOOKSTORE_COLOR, LIBRARY_COLOR } from '../lib/map-colors';
 import { upcomingEventsForStore, eventClickAttrs, type AggregatorEvent } from '../lib/events';
 import { abs, breadcrumbJsonLd } from '../lib/jsonld';
-import { areaCopy, getAreas, regionOfCity, slugify, type Area, type PlaceEntry } from '../lib/areas';
+import { areaCopy, eventFilterFor, getAreas, regionOfCity, slugify, type Area, type PlaceEntry } from '../lib/areas';
 import { cityStateOf } from '../lib/nearby';
 
 interface Props {
@@ -53,7 +53,15 @@ for (const place of area.places) {
   }
 }
 events.sort((a, b) => new Date(a.e.start).getTime() - new Date(b.e.start).getTime());
-const shownEvents = events.slice(0, 8);
+// Some type pages (book clubs) narrow the list to events that match the tag, rather
+// than everything happening at those stores. See TAG_EVENT_FILTERS in lib/areas.ts.
+const eventFilter = eventFilterFor(area);
+if (eventFilter) {
+  const kept = events.filter(({ e }) => eventFilter.test(e));
+  events.length = 0;
+  events.push(...kept);
+}
+const shownEvents = events.slice(0, eventFilter ? 15 : 8);
 
 // Blog posts about any of these places.
 const ids = new Set(area.places.map((p) => p.data.id));
@@ -181,7 +189,7 @@ const fmtDate = (iso: string) =>
   {
     shownEvents.length > 0 && (
       <section class="section">
-        <h2>Upcoming events</h2>
+        <h2>{eventFilter?.heading ?? 'Upcoming events'}</h2>
         <ul class="stack">
           {shownEvents.map(({ e, place }) => (
             <li>
@@ -200,7 +208,9 @@ const fmtDate = (iso: string) =>
           ))}
         </ul>
         <p class="small">
-          {events.length > shownEvents.length && <>{events.length - shownEvents.length} more at these places. </>}
+          {events.length > shownEvents.length && (
+            <>{events.length - shownEvents.length} more at these places. </>
+          )}
           <a href={withBase('/events')}>See all Front Range book events →</a>
         </p>
       </section>

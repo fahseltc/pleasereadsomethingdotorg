@@ -157,7 +157,9 @@ scripts/
   description per page in `src/data/areas.json` (key `<kind>/<slug>`). Tag
   wording is used verbatim, so `TAG_LABELS` in areas.ts names the common ones.
   Index pages link to them ("Browse by ..."), and `NearbyStores` links to the
-  city page. They enter the sitemap automatically.
+  city page. They enter the sitemap automatically. A type page can narrow its
+  "Upcoming events" list with `TAG_EVENT_FILTERS` (areas.ts; currently only
+  `book clubs`, matching title/description text like "book club" or "book group").
 - **Not done yet:** hand-written city/type intros, a `/book-clubs/` hub, and the
   "near me" page.
 

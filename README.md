@@ -263,6 +263,10 @@ never create them: add a store or library with `npm run new:bookstore` /
   Keys look like `bookstores/in/denver`, `bookstores/in/denver-metro`,
   `bookstores/tag/coffee`, `libraries/in/colorado-springs`. You can also set
   `title` and `description` the same way.
+- **Events on the book clubs page.** That page only lists events that look like
+  book clubs (the title says book club, book group, reading club and so on),
+  not every event at those stores. The rule lives in `TAG_EVENT_FILTERS` in
+  `src/lib/areas.ts`, where another tag can get its own filter.
 - **Name a new tag.** A new tag with 3+ stores gets a page titled
   `Bookstores tagged "name"`. For a nicer heading (like "Bookstores with
   coffee") add a line to `TAG_LABELS` in `src/lib/areas.ts`.

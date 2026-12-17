@@ -22,6 +22,7 @@ import { getCollection, type CollectionEntry } from 'astro:content';
 import areaOverrides from '../data/areas.json';
 import { cityStateOf } from './nearby';
 import { seoName, snippet } from './seo';
+import type { AggregatorEvent } from './events';
 
 export type AreaKind = 'bookstores' | 'libraries';
 export type AreaType = 'city' | 'tag' | 'region';
@@ -71,6 +72,42 @@ const TAG_LABELS: Record<string, string> = {
   'online catalog': 'bookstores with an online catalog',
   spicy: 'spicy romance bookstores',
 };
+
+/**
+ * Some type pages narrow their "Upcoming events" list to events that match the tag,
+ * instead of listing everything happening at those stores. The /book-clubs/ type page
+ * would otherwise show release parties, workshops and sales next to the book clubs.
+ * Keyed by tag (lowercase). To filter another tag, add an entry here.
+ */
+export interface TagEventFilter {
+  test: (e: AggregatorEvent) => boolean;
+  /** "book club" / "book clubs": used in the intro sentence. */
+  singular: string;
+  plural: string;
+  /** Heading above the list. */
+  heading: string;
+}
+
+// Titles: "Book Club", "Book Group", "Reading Club", "Readers' Club", "Book Chat", "Literary Salon"...
+const BOOK_CLUB_TITLE =
+  /book[\s-]*clubs?\b|book[\s-]*groups?\b|reading[\s-]*(clubs?|groups?)\b|read(ers)?['’]?s?[\s-]*clubs?\b|book[\s-]*(discussion|chat|talk)s?\b|literary[\s-]*(club|group|salon)s?\b/i;
+// Descriptions are only checked for the plain phrases, and only near the start, so an
+// author talk that merely mentions "her book club" doesn't count.
+const BOOK_CLUB_DESCRIPTION = /book[\s-]*clubs?\b|book[\s-]*groups?\b/i;
+
+const TAG_EVENT_FILTERS: Record<string, TagEventFilter> = {
+  'book clubs': {
+    test: (e) => BOOK_CLUB_TITLE.test(e.title) || BOOK_CLUB_DESCRIPTION.test((e.description ?? '').slice(0, 200)),
+    singular: 'book club',
+    plural: 'book clubs',
+    heading: 'Upcoming book clubs',
+  },
+};
+
+/** The event filter for a type page, if its tag has one. */
+export function eventFilterFor(area: Area): TagEventFilter | undefined {
+  return area.type === 'tag' && area.tag ? TAG_EVENT_FILTERS[area.tag.toLowerCase()] : undefined;
+}
 
 // Tags that name a place already say where, so they skip the "on the Front Range"
 // ending that other type pages get. (Missing = use the ending.)
@@ -331,7 +368,9 @@ export function areaCopy(area: Area, eventCount: number): { intro: string[]; des
     generated.push(`${area.city} has ${n} libraries: ${listNames(names)}.`);
   }
   if (eventCount > 0) {
-    generated.push(`${eventCount} upcoming event${eventCount === 1 ? ' is' : 's are'} listed at ${n === 1 ? 'this place' : 'these places'}.`);
+    const filter = eventFilterFor(area);
+    const noun = filter ? (eventCount === 1 ? filter.singular : filter.plural) : eventCount === 1 ? 'event' : 'events';
+    generated.push(`${eventCount} upcoming ${noun} ${eventCount === 1 ? 'is' : 'are'} listed at ${n === 1 ? 'this place' : 'these places'}.`);
   }
 
   // Blank entries (an unfilled template) count as absent, so the generated text still shows.
