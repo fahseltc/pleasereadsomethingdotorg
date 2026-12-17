@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import { breadcrumbJsonLd } from '../lib/jsonld';
+import { getAreas } from '../lib/areas';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import BookstoreCard from '../components/BookstoreCard.astro';
 import Map, { type MapPin } from '../components/Map.astro';
@@ -28,11 +29,16 @@ const pins: MapPin[] = mapped.map((s) => ({
 
 const allTags = Array.from(new Set(stores.flatMap((s) => s.data.tags))).sort();
 const ld = breadcrumbJsonLd([{ name: 'Bookstores', path: '/bookstores' }]);
+// Generated city and type pages (lib/areas.ts), linked so visitors and Google can reach them.
+const areas = await getAreas('bookstores');
+// Regions (Denver metro) first, then single cities.
+const cityAreas = [...areas.filter((a) => a.type === 'region'), ...areas.filter((a) => a.type === 'city')];
+const typeAreas = areas.filter((a) => a.type === 'tag');
 ---
 
 <BaseLayout jsonLd={ld}
-  title="Bookstores"
-  description="A map and index of independent bookstores along Colorado's Front Range."
+  title="Independent bookstores on Colorado's Front Range"
+  description="A map and reviews of independent bookstores in Denver, Boulder, Fort Collins and along Colorado's Front Range: used, romance, cafe bookstores, and book clubs."
 >
   <section class="section stack">
     <h1>Front Range Indie Bookstores</h1>
@@ -43,6 +49,30 @@ const ld = breadcrumbJsonLd([{ name: 'Bookstores', path: '/bookstores' }]);
     <Map pins={pins} mode="all" />
   </section>
 
+  {
+    cityAreas.length > 0 && (
+      <section class="section stack">
+        <h2>Browse by city</h2>
+        <ul class="link-list">
+          {cityAreas.map((a) => (
+            <li><a href={withBase(a.path)} title={a.h1}>{a.short}<span class="link-list__count">{a.places.length}</span></a></li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+  {
+    typeAreas.length > 0 && (
+      <section class="section stack">
+        <h2>Browse by type</h2>
+        <ul class="link-list">
+          {typeAreas.map((a) => (
+            <li><a href={withBase(a.path)} title={a.h1}>{a.short}<span class="link-list__count">{a.places.length}</span></a></li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
   <section class="section">
     <div class="cluster" style="justify-content: space-between;">
       <h2>All bookstores</h2>

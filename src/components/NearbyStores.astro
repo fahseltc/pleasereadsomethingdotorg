@@ -9,8 +9,10 @@ interface Props {
   allSameCity: boolean;
   /** Which collection the stores belong to; sets heading text and link path. */
   kind?: 'bookstores' | 'libraries';
+  /** "See all N ... in X" links to generated city / region pages (lib/areas.ts). */
+  links?: { href: string; text: string }[];
 }
-const { city, stores, allSameCity, kind = 'bookstores' } = Astro.props;
+const { city, stores, allSameCity, kind = 'bookstores', links = [] } = Astro.props;
 const heading = allSameCity && city ? `More ${kind} in ${city}` : `Nearby ${kind}`;
 const fmtMiles = (m: number) => (m < 0.1 ? 'under 0.1 mi' : `${m.toFixed(1)} mi`);
 ---
@@ -29,6 +31,15 @@ const fmtMiles = (m: number) => (m < 0.1 ? 'under 0.1 mi' : `${m.toFixed(1)} mi`
           </li>
         ))}
       </ul>
+      {links.length > 0 && (
+        <div class="small stack">
+          {links.map((l) => (
+            <div>
+              <a href={l.href}>{l.text} →</a>
+            </div>
+          ))}
+        </div>
+      )}
     </section>
   )
 }

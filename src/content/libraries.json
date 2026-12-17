@@ -8,12 +8,9 @@
     "lng": -104.9898,
     "review": "The flagship of the Denver Public Library system. A landmark Michael Graves building with deep special collections, a Western History reading room, and a steady calendar of talks and programs.",
     "tags": [
-      "denver",
       "denver public library",
-      "public",
-      "events",
-      "special-collections",
-      "history"
+      "special collections",
+      "historic"
     ],
     "website": "https://www.denverlibrary.org/",
     "mapsLink": "https://www.google.com/maps/search/?api=1&query=Denver%20Central%20Library%2C%2010%20W%2014th%20Ave%20Pkwy%2C%20Denver%2C%20CO%2080204",
@@ -32,9 +29,6 @@
     "lng": -105.2862,
     "review": "Boulder's main branch, spanning Boulder Creek with the glass Canyon Gallery walkway. Strong author events, a makerspace, and quiet reading spots over the water.",
     "tags": [
-      "boulder",
-      "public",
-      "events",
       "makerspace"
     ],
     "website": "https://boulderlibrary.org/",
@@ -53,7 +47,6 @@
     "lng": -104.75458,
     "review": "Douglas County Libraries supports the arts by featuring stunning public art.",
     "tags": [
-      "parker",
       "douglas county",
       "art"
     ],
@@ -73,7 +66,6 @@
     "lng": -104.88159,
     "review": "Informal and formal meeting and event spaces are also available to the public, as well as laptop borrowing.",
     "tags": [
-      "lone tree",
       "douglas county",
       "meeting space",
       "laptop borrowing"
@@ -94,8 +86,6 @@
     "lng": -105.07532,
     "review": "Located in the heart of Roxborough, this intimate storefront library boasts a light-filled space with a fantastic view of Colorado's Front Range.",
     "tags": [
-      "littleton",
-      "roxborough",
       "douglas county"
     ],
     "website": "https://www.dcl.org/roxborough/",
@@ -114,7 +104,6 @@
     "lng": -105.00586,
     "review": "This charming library is located on the second floor of the historic Village Club House in the former DuPont Company town of Louviers.",
     "tags": [
-      "louviers",
       "douglas county",
       "historic"
     ],
@@ -134,7 +123,6 @@
     "lng": -104.9974,
     "review": "library features interactive children’s areas, flexible meeting and community spaces with state-of-the-art technology, laptop borrowing, and a furnished terrace with shade structure.",
     "tags": [
-      "highlands ranch",
       "douglas county",
       "children",
       "laptop borrowing"
@@ -155,10 +143,9 @@
     "lng": -104.85992,
     "review": "This new library houses the DCL Archives & Local History, offering customers specialized help with historical, archival and genealogical projects—and where you can learn about the library's namesake and benefactors, Philip and Jerry Miller.",
     "tags": [
-      "castle rock",
       "douglas county",
       "genealogy",
-      "history"
+      "historic"
     ],
     "website": "https://www.dcl.org/castle-rock/",
     "mapsLink": "https://www.google.com/maps/search/?api=1&query=Castle%20Rock%20The%20Philip%20%26%20Jerry%20Miller%20Library%20Douglas%20County%20Library%2C%20100%20S.%20Wilcox%20Street%2C%20Castle%20Rock%2C%20CO%2080104",
@@ -176,7 +163,6 @@
     "lng": -104.87945,
     "review": "This library's creativity-encouraging features include vending-machine-style laptop borrowing, a furnished terrace with a fireplace and a Lite-Brite-inspired interactive wall.",
     "tags": [
-      "castle pines",
       "douglas county",
       "laptop borrowing"
     ],
@@ -195,9 +181,7 @@
     "lat": 40.58495,
     "lng": -105.07266,
     "review": "Old Town Library's 50th Birthday Celebration",
-    "tags": [
-      "fort collins"
-    ],
+    "tags": [],
     "website": "https://poudrelibraries.org/old-town-library/",
     "mapsLink": "https://www.google.com/maps/search/?api=1&query=Old%20Town%20Poudre%20County%20Library%2C%20201%20Peterson%20Street%20Fort%20Collins%2C%20CO%2080524",
     "sourceAliases": [
@@ -212,10 +196,8 @@
     "address": "4616 S. Shields Street Fort Collins, CO 80526",
     "lat": 40.52186,
     "lng": -105.09498,
-    "review": "TODO: write a description.",
-    "tags": [
-      "fort collins"
-    ],
+    "review": "",
+    "tags": [],
     "website": "https://poudrelibraries.org/harmony-library/",
     "mapsLink": "https://www.google.com/maps/search/?api=1&query=Harmony%20Library%2C%204616%20S.%20Shields%20Street%20Fort%20Collins%2C%20CO%2080526",
     "sourceAliases": [
@@ -230,10 +212,8 @@
     "address": "2733 Council Tree Avenue #200 Fort Collins, CO 80525",
     "lat": 40.52501,
     "lng": -105.02531,
-    "review": "TODO: write a description.",
-    "tags": [
-      "fort collins"
-    ],
+    "review": "",
+    "tags": [],
     "website": "https://poudrelibraries.org/council-tree-library/",
     "mapsLink": "https://www.google.com/maps/search/?api=1&query=Council%20Tree%20Library%2C%202733%20Council%20Tree%20Avenue%20%23200%20Fort%20Collins%2C%20CO%2080525",
     "sourceAliases": [
@@ -249,9 +229,7 @@
     "lat": 39.69,
     "lng": -104.89132,
     "review": "Library",
-    "tags": [
-      "denver"
-    ],
+    "tags": [],
     "website": "https://arapahoelibraries.org/locations/ma/",
     "mapsLink": "https://www.google.com/maps/search/?api=1&query=Eloise%20May%20Library%2C%201471%20S.%20Parker%20Rd.%20Denver%2C%20CO%2080231",
     "sourceAliases": [
@@ -268,7 +246,6 @@
     "lng": -104.7674,
     "review": "Arapahoe County Libraries",
     "tags": [
-      "centennial",
       "arapahoe county"
     ],
     "website": "https://arapahoelibraries.org/locations/sm/",
@@ -287,7 +264,6 @@
     "lng": -104.92363,
     "review": "Arapahoe County Library",
     "tags": [
-      "centennial",
       "arapahoe county"
     ],
     "website": "https://arapahoelibraries.org/locations/ko/",
@@ -306,7 +282,6 @@
     "lng": -104.89405,
     "review": "Arapahoe County Library",
     "tags": [
-      "centennial",
       "arapahoe county"
     ],
     "website": "https://arapahoelibraries.org/locations/cw/",
@@ -325,10 +300,9 @@
     "lng": -104.83917,
     "review": "The Space features a cafe, coworking space, meeting rooms and event space. It is designed to meet a growing demand for public meeting space.",
     "tags": [
-      "englewood",
       "arapahoe county",
       "coworking",
-      "cafe"
+      "coffee"
     ],
     "website": "https://arapahoelibraries.org/locations/sp/",
     "mapsLink": "https://www.google.com/maps/search/?api=1&query=The%20Space%20by%20Arapahoe%20Libraries%2C%2012855%20E.%20Adam%20Aircraft%20Cir%20Englewood%2C%20CO%2080112",
@@ -346,7 +320,6 @@
     "lng": -104.96353,
     "review": "Southglenn Library is open for browsing, using library computers and picking up holds. Book return in mall parking garage across the street.",
     "tags": [
-      "centennial",
       "arapahoe county"
     ],
     "website": "https://arapahoelibraries.org/locations/sg/",
@@ -365,7 +338,6 @@
     "lng": -105.03117,
     "review": "Arapahoe County Library",
     "tags": [
-      "denver",
       "arapahoe county"
     ],
     "website": "https://arapahoelibraries.org/locations/sh/",
@@ -384,7 +356,6 @@
     "lng": -104.22392,
     "review": "Arapahoe County Library",
     "tags": [
-      "byers",
       "arapahoe county"
     ],
     "website": "https://arapahoelibraries.org/locations/ke/",
@@ -402,9 +373,7 @@
     "lat": 39.60892,
     "lng": -104.04123,
     "review": "Davies Library is located in the Deer Trail School and has its own entrance.",
-    "tags": [
-      "deer trail"
-    ],
+    "tags": [],
     "website": "https://arapahoelibraries.org/locations/da/",
     "mapsLink": "https://www.google.com/maps/search/?api=1&query=Davies%20Library%2C%20128%202nd%20Ave.%20Deer%20Trail%2C%20CO%2080105",
     "sourceAliases": [
@@ -420,9 +389,7 @@
     "lat": 39.03665,
     "lng": -104.29985,
     "review": "Calhan Library serves the far east reaches of El Paso County with friendly, knowledgeable staff.",
-    "tags": [
-      "calhan"
-    ],
+    "tags": [],
     "website": "https://ppld.org/calhan-library",
     "mapsLink": "https://www.google.com/maps/search/?api=1&query=Calhan%20Library%2C%20600%20Bank%20Street%2C%20Calhan%2C%20CO%2080808",
     "sourceAliases": [
@@ -439,7 +406,6 @@
     "lng": -104.83982,
     "review": "Pikes Peak Library District",
     "tags": [
-      "colorado springs",
       "pikes peak"
     ],
     "website": "https://ppld.org/cheyenne-mountain-library",
@@ -458,7 +424,6 @@
     "lng": -104.7783,
     "review": "Pikes Peak Library District",
     "tags": [
-      "colorado springs",
       "pikes peak"
     ],
     "website": "https://ppld.org/east-library",
@@ -477,7 +442,6 @@
     "lng": -104.6996,
     "review": "Pikes Peak Library District",
     "tags": [
-      "fountain",
       "pikes peak"
     ],
     "website": "https://ppld.org/fountain-library",
@@ -496,7 +460,6 @@
     "lng": -104.60749,
     "review": "Pikes Peak Library District",
     "tags": [
-      "falcon",
       "pikes peak"
     ],
     "website": "https://ppld.org/high-prairie-library",
@@ -515,7 +478,6 @@
     "lng": -104.79312,
     "review": "Pikes Peak Library District",
     "tags": [
-      "colorado springs",
       "pikes peak",
       "makerspace"
     ],
@@ -535,7 +497,6 @@
     "lng": -104.91476,
     "review": "Pikes Peak Library District",
     "tags": [
-      "manitou springs",
       "pikes peak",
       "carnegie"
     ],
@@ -555,7 +516,6 @@
     "lng": -104.85958,
     "review": "Pikes Peak Library District",
     "tags": [
-      "monument",
       "pikes peak"
     ],
     "website": "https://ppld.org/monument-library",
@@ -574,7 +534,6 @@
     "lng": -104.86107,
     "review": "Pikes Peak Library District",
     "tags": [
-      "colorado springs",
       "pikes peak",
       "carnegie"
     ],
@@ -594,7 +553,6 @@
     "lng": -104.916,
     "review": "Pikes Peak Library District",
     "tags": [
-      "palmer lake",
       "pikes peak"
     ],
     "website": "https://ppld.org/palmer-lake-library",
@@ -613,7 +571,6 @@
     "lng": -104.82591,
     "review": "The Regional History & Genealogy Collection can be found in the historic 1905 Carnegie Library which is located in the northwest corner of Penrose Library.",
     "tags": [
-      "colorado springs",
       "pikes peak",
       "carnegie",
       "genealogy"
@@ -634,7 +591,6 @@
     "lng": -104.7461,
     "review": "Pikes Peak Library District",
     "tags": [
-      "colorado springs",
       "pikes peak"
     ],
     "website": "https://ppld.org/ruth-holley-library",
@@ -653,7 +609,6 @@
     "lng": -104.75554,
     "review": "Pikes Peak Library District",
     "tags": [
-      "colorado springs",
       "pikes peak",
       "makerspace",
       "recording studio"
@@ -674,7 +629,6 @@
     "lng": -104.97001,
     "review": "Pike Peak Library District",
     "tags": [
-      "cascade",
       "pikes peak"
     ],
     "website": "https://ppld.org/ute-pass-library",
@@ -693,7 +647,7 @@
     "lng": -105.28152,
     "review": "Public walk-in hours include research, browsing and occasional library programs.",
     "tags": [
-      "Research"
+      "research"
     ],
     "website": "https://boulderlibrary.org/locations/carnegie/",
     "mapsLink": "https://www.google.com/maps/search/?api=1&query=Carnegie%20Library%20for%20Local%20History%2C%201125%20Pine%20Street%2C%20Boulder%2C%20CO%2080302",
@@ -819,8 +773,7 @@
     "lng": -104.70876,
     "review": "The library with the best power tool rentals and plant exchange.",
     "tags": [
-      "Library",
-      "Power tools",
+      "power tools",
       "children"
     ],
     "website": "https://www.auroragov.org/things_to_do/aurora_public_library/locations___hours",

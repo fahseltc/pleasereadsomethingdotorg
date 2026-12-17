@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import { breadcrumbJsonLd } from '../lib/jsonld';
+import { getAreas } from '../lib/areas';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import LibraryCard from '../components/LibraryCard.astro';
 import Map, { type MapPin } from '../components/Map.astro';
@@ -28,11 +29,16 @@ const pins: MapPin[] = mapped.map((l) => ({
 
 const allTags = Array.from(new Set(libraries.flatMap((l) => l.data.tags))).sort();
 const ld = breadcrumbJsonLd([{ name: 'Libraries', path: '/libraries' }]);
+// Generated city pages (lib/areas.ts), linked so visitors and Google can reach them.
+// Regions (Denver metro) first, then single cities.
+const libraryAreas = await getAreas('libraries');
+const cityAreas = [...libraryAreas.filter((a) => a.type === 'region'), ...libraryAreas.filter((a) => a.type === 'city')];
+const typeAreas: typeof cityAreas = [];
 ---
 
 <BaseLayout jsonLd={ld}
-  title="Libraries"
-  description="A map and index of public libraries along Colorado's Front Range."
+  title="Front Range libraries: map, branches and events"
+  description="A map of public libraries and branches in Denver, Boulder, Colorado Springs and along Colorado's Front Range, with book clubs, makerspaces and upcoming events."
 >
   <section class="section stack">
     <h1>Front Range Libraries</h1>
@@ -43,6 +49,27 @@ const ld = breadcrumbJsonLd([{ name: 'Libraries', path: '/libraries' }]);
     <Map pins={pins} mode="all" />
   </section>
 
+  {
+    (cityAreas.length > 0 || typeAreas.length > 0) && (
+      <section class="section stack">
+        <h2>Browse by city</h2>
+        {cityAreas.length > 0 && (
+          <ul class="link-list">
+            {cityAreas.map((a) => (
+              <li><a href={withBase(a.path)} title={a.h1}>{a.short}<span class="link-list__count">{a.places.length}</span></a></li>
+            ))}
+          </ul>
+        )}
+        {typeAreas.length > 0 && (
+          <ul class="link-list">
+            {typeAreas.map((a) => (
+              <li><a href={withBase(a.path)}>{a.h1}</a></li>
+            ))}
+          </ul>
+        )}
+      </section>
+    )
+  }
   <section class="section">
     <div class="cluster" style="justify-content: space-between;">
       <h2>All libraries</h2>

@@ -4,7 +4,9 @@ import type { GetStaticPaths } from 'astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Map, { type MapPin } from '../../components/Map.astro';
 import { withBase } from '../../lib/url';
-import { snippet } from '../../lib/seo';
+import { placeSeoTitle, placeSeoDescription } from '../../lib/seo';
+import { cityAreaFor, regionAreaFor } from '../../lib/areas';
+import { cityStateOf } from '../../lib/nearby';
 import { imageSize, isPhoto } from '../../lib/images';
 import { placeJsonLd, breadcrumbJsonLd, eventJsonLd } from '../../lib/jsonld';
 import { upcomingEventsForStore, eventClickAttrs } from '../../lib/events';
@@ -58,6 +60,18 @@ const nearby = nearbyStores(
 // Real photo dimensions (read at build) so the page doesn't jump while it loads.
 const size = await imageSize(d.image);
 const alt = d.imageAlt ?? `${d.name}`;
+// Title and meta description say what the place is and where, not just its name.
+const { city, state } = cityStateOf(d.address);
+const seoTitle = placeSeoTitle(d.name, 'library', city, state);
+const seoDescription = placeSeoDescription({
+  name: d.name, kind: 'library', city, state, review: d.review, tags: d.tags, eventCount: events.length,
+});
+// This city's generated page (lib/areas.ts), if it has enough libraries to have one.
+const cityArea = await cityAreaFor('libraries', nearby.city);
+const regionArea = await regionAreaFor('libraries', nearby.city);
+const areaLinks: { href: string; text: string }[] = [];
+if (cityArea) areaLinks.push({ href: withBase(cityArea.path), text: `See all ${cityArea.places.length} libraries in ${nearby.city}` });
+if (regionArea) areaLinks.push({ href: withBase(regionArea.path), text: `See all ${regionArea.places.length} libraries in the ${regionArea.region}` });
 // Structured data (JSON-LD): the place itself, breadcrumbs, and its upcoming events.
 const ldPath = `/libraries/${d.id}`;
 const ld = [
@@ -66,7 +80,7 @@ const ld = [
   ...events.map((e) => eventJsonLd(e, { type: 'Library', name: d.name, address: d.address, path: ldPath })),
 ];
 ---
-<BaseLayout title={d.name} description={snippet(d.review)} jsonLd={ld} image={isPhoto(d.image) ? d.image : undefined}>
+<BaseLayout title={seoTitle} description={seoDescription} jsonLd={ld} image={isPhoto(d.image) ? d.image : undefined}>
   <article class="section stack">
     <p>
       <a href={withBase('/libraries')}>← All libraries</a>
@@ -79,7 +93,7 @@ const ld = [
       alt={alt}
       width={size?.width ?? 960}
       height={size?.height ?? 640}
-      style="border-radius: var(--radius); border: var(--card-border);"
+      class="detail-photo detail-photo--bordered"
     />
 
     <div class="prose stack">
@@ -176,6 +190,6 @@ const ld = [
         </section>
       )
     }
-    <NearbyStores kind="libraries" city={nearby.city} stores={nearby.stores} allSameCity={nearby.allSameCity} />
+    <NearbyStores kind="libraries" links={areaLinks} city={nearby.city} stores={nearby.stores} allSameCity={nearby.allSameCity} />
   </article>
 </BaseLayout>

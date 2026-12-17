@@ -1,0 +1,257 @@
+---
+/*
+ * AreaPage.astro: one generated city / type landing page, e.g.
+ * "Independent bookstores in Boulder, CO" or "Used bookstores on the Front Range".
+ * The routes (src/pages/{bookstores,libraries}/in|tag/...) only pick WHICH area
+ * to show; the layout is here. The areas themselves come from lib/areas.ts.
+ */
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BookstoreCard from './BookstoreCard.astro';
+import LibraryCard from './LibraryCard.astro';
+import Map, { type MapPin } from './Map.astro';
+import { withBase } from '../lib/url';
+import { BOOKSTORE_COLOR, LIBRARY_COLOR } from '../lib/map-colors';
+import { upcomingEventsForStore, eventClickAttrs, type AggregatorEvent } from '../lib/events';
+import { abs, breadcrumbJsonLd } from '../lib/jsonld';
+import { areaCopy, getAreas, regionOfCity, slugify, type Area, type PlaceEntry } from '../lib/areas';
+import { cityStateOf } from '../lib/nearby';
+
+interface Props {
+  area: Area;
+}
+const { area } = Astro.props;
+const isStore = area.kind === 'bookstores';
+const kindName = isStore ? 'Bookstores' : 'Libraries';
+
+// Map pins for every place on the page.
+const pins: MapPin[] = area.places
+  .filter((p) => typeof p.data.lat === 'number' && typeof p.data.lng === 'number')
+  .map((p) => ({
+    id: p.data.id,
+    name: p.data.name,
+    lat: p.data.lat as number,
+    lng: p.data.lng as number,
+    image: p.data.image,
+    href: withBase(`/${area.kind}/${p.data.id}`),
+    color: isStore ? BOOKSTORE_COLOR : LIBRARY_COLOR,
+  }));
+
+// Upcoming events at these places, soonest first, without repeats.
+const seen = new Set<string>();
+const events: { e: AggregatorEvent; place: PlaceEntry }[] = [];
+for (const place of area.places) {
+  const found = await upcomingEventsForStore({
+    name: place.data.name,
+    sourceAliases: place.data.sourceAliases,
+  });
+  for (const e of found) {
+    const key = `${e.title}|${e.start}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    events.push({ e, place });
+  }
+}
+events.sort((a, b) => new Date(a.e.start).getTime() - new Date(b.e.start).getTime());
+const shownEvents = events.slice(0, 8);
+
+// Blog posts about any of these places.
+const ids = new Set(area.places.map((p) => p.data.id));
+const posts = (await getCollection('blog'))
+  .filter((p) => !p.data.draft && ids.has((isStore ? p.data.bookstore : p.data.library)?.id ?? ''))
+  .sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
+
+const copy = areaCopy(area, events.length);
+
+// Links to the rest of the generated pages.
+const all = await getAreas(area.kind);
+const regionSlug = area.type === 'region' ? area.slug.replace(/^in\//, '') : undefined;
+// On a region page, list the region's cities; elsewhere, the other cities.
+const otherCities = all.filter(
+  (a) =>
+    a.type === 'city' &&
+    a.slug !== area.slug &&
+    (!regionSlug || regionOfCity(a.city)?.slug === regionSlug),
+);
+const citiesLabel = area.type === 'region' ? `Cities in the ${area.region}` : 'Other cities';
+const otherTypes = all.filter((a) => a.type === 'tag' && a.slug !== area.slug);
+// A city page sits under its region page (Boulder-style cities with no region have none).
+const cityRegionSlug = area.type === 'city' ? regionOfCity(area.city)?.slug : undefined;
+const parent = cityRegionSlug
+  ? all.find((a) => a.type === 'region' && a.slug === `in/${cityRegionSlug}`)
+  : undefined;
+const sisterKind = isStore ? 'libraries' : 'bookstores';
+const sisterSlug = area.type === 'tag' ? undefined : `in/${area.slug.split('/')[1]}`;
+const sister = sisterSlug
+  ? (await getAreas(sisterKind)).find((a) => (a.type === 'city' || a.type === 'region') && a.slug === sisterSlug)
+  : undefined;
+
+// On a region page, the cards are grouped under a heading per city.
+const cityGroups: { city: string; page?: Area; places: PlaceEntry[] }[] = [];
+if (area.type === 'region') {
+  for (const place of area.places) {
+    const city = cityStateOf(place.data.address).city ?? 'Other';
+    let group = cityGroups.find((g) => g.city === city);
+    if (!group) {
+      group = { city, page: all.find((a) => a.type === 'city' && a.slug === `in/${slugify(city)}`), places: [] };
+      cityGroups.push(group);
+    }
+    group.places.push(place);
+  }
+  cityGroups.sort((a, b) => b.places.length - a.places.length || a.city.localeCompare(b.city));
+}
+
+// Structured data: the list of places, plus breadcrumbs.
+const crumbs = [{ name: kindName, path: `/${area.kind}` }];
+if (parent) crumbs.push({ name: parent.h1, path: parent.path });
+crumbs.push({ name: area.h1, path: area.path });
+const ld = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: area.h1,
+    numberOfItems: area.places.length,
+    itemListElement: area.places.map((p, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: p.data.name,
+      url: abs(`/${area.kind}/${p.data.id}`),
+    })),
+  },
+  breadcrumbJsonLd(crumbs),
+];
+
+const fmtDate = (iso: string) =>
+  new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+---
+<BaseLayout title={copy.title} description={copy.description} jsonLd={ld}>
+  <section class="section stack">
+    <p>
+      <a href={withBase(`/${area.kind}`)}>← All {kindName.toLowerCase()}</a>
+      {parent && (<> · <a href={withBase(parent.path)}>{parent.h1}</a></>)}
+    </p>
+    <h1>{area.h1}</h1>
+    <div class="prose stack">
+      {copy.intro.map((text) => <p>{text}</p>)}
+    </div>
+    <Map pins={pins} mode="all" />
+  </section>
+
+  <section class="section">
+    <h2>{area.places.length} {area.label}</h2>
+    {
+      area.type === 'region' ? (
+        <div class="stack">
+          {cityGroups.map((group) => (
+            <div class="stack">
+              <h3>
+                {group.page ? <a href={withBase(group.page.path)}>{group.city}</a> : group.city}{' '}
+                <span class="muted small">({group.places.length})</span>
+              </h3>
+              <div class="grid">
+                {group.places.map((place) => (
+                  <div>
+                    {isStore ? (
+                      <BookstoreCard store={place as any} />
+                    ) : (
+                      <LibraryCard library={place as any} />
+                    )}
+                  </div>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      ) : (
+        <div class="grid">
+          {area.places.map((place) => (
+            <div>
+              {isStore ? (
+                <BookstoreCard store={place as any} />
+              ) : (
+                <LibraryCard library={place as any} />
+              )}
+            </div>
+          ))}
+        </div>
+      )
+    }
+  </section>
+
+  {
+    shownEvents.length > 0 && (
+      <section class="section">
+        <h2>Upcoming events</h2>
+        <ul class="stack">
+          {shownEvents.map(({ e, place }) => (
+            <li>
+              {e.url ? (
+                <a href={e.url} {...eventClickAttrs(e, 'area')} target="_blank" rel="noopener noreferrer">
+                  {e.title}
+                </a>
+              ) : (
+                e.title
+              )}
+              <span class="muted small">
+                {' '}
+                — {fmtDate(e.start)} at <a href={withBase(`/${area.kind}/${place.data.id}`)}>{place.data.name}</a>
+              </span>
+            </li>
+          ))}
+        </ul>
+        <p class="small">
+          {events.length > shownEvents.length && <>{events.length - shownEvents.length} more at these places. </>}
+          <a href={withBase('/events')}>See all Front Range book events →</a>
+        </p>
+      </section>
+    )
+  }
+
+  {
+    posts.length > 0 && (
+      <section class="section">
+        <h2>From the blog</h2>
+        <ul class="stack">
+          {posts.map((p) => (
+            <li>
+              <a href={withBase(`/blog/${p.id}`)}>{p.data.title}</a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+
+  {
+    (otherCities.length > 0 || otherTypes.length > 0 || sister) && (
+      <section class="section stack">
+        <h2>Keep exploring</h2>
+        {sister && (
+          <p>
+            <a href={withBase(sister.path)}>{sister.h1}</a>
+          </p>
+        )}
+        {otherCities.length > 0 && (
+          <div>
+            <p class="small muted">{citiesLabel}</p>
+            <ul class="link-list">
+              {otherCities.map((a) => (
+                <li><a href={withBase(a.path)}>{a.city}<span class="link-list__count">{a.places.length}</span></a></li>
+              ))}
+            </ul>
+          </div>
+        )}
+        {otherTypes.length > 0 && (
+          <div>
+            <p class="small muted">Other types</p>
+            <ul class="link-list">
+              {otherTypes.map((a) => (
+                <li><a href={withBase(a.path)} title={a.h1}>{a.short}<span class="link-list__count">{a.places.length}</span></a></li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </section>
+    )
+  }
+</BaseLayout>

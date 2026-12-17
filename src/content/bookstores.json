@@ -8,7 +8,6 @@
     "lng": -104.954,
     "review": "A Front Range landmark independent bookstore. Deep, well-curated shelves across every section, comfortable reading nooks, and a steady calendar of author events.",
     "tags": [
-      "events",
       "coffee",
       "colfax"
     ],
@@ -29,8 +28,8 @@
     "review": "Three floors of new and used books on the Pearl Street Mall. Strong local-author section and a reliably good staff-picks shelf. Worth the trip up to Boulder.",
     "tags": [
       "used books",
-      "events",
-      "pearl street"
+      "pearl street",
+      "cozy"
     ],
     "website": "https://boulderbookstore.net/",
     "mapsLink": "https://www.google.com/maps/search/?api=1&query=Boulder%20Bookstore%2C%201107%20Pearl%20St%2C%20Boulder%2C%20CO%2080302",
@@ -50,7 +49,7 @@
     "review": "A joyful children's bookstore in the Berkeley/Tennyson neighborhood. Thoughtful hand-selling, a warm space for story time, and shelves that make kids (and parents) want to linger.",
     "tags": [
       "children",
-      "events"
+      "cozy"
     ],
     "website": "https://secondstartotherightbooks.com/",
     "mapsLink": "https://www.google.com/maps/search/?api=1&query=Second%20Star%20to%20the%20Right%20Books%2C%204353%20Tennyson%20St%2C%20Denver%2C%20CO%2080212",
@@ -68,7 +67,7 @@
     "address": "15075 E Mississippi Ave, Aurora, CO 80012",
     "lat": 39.69779,
     "lng": -104.8129,
-    "review": "A stricly secondhand store only which is very well organized. No gifts or other things are available for sale, just books, books and more books! They take donations and the selection is very eclectic. Would recommend especially if you like to dig and find treasures!",
+    "review": "A strictly secondhand store that is very well organized. No gifts or other things are available for sale, just books, books and more books! They take donations and the selection is very eclectic. Would recommend especially if you like to dig and find treasures!",
     "tags": [
       "used books"
     ],
@@ -86,10 +85,11 @@
     "address": "129 N Harrison Ave, Lafayette, CO 80026",
     "lat": 39.99856,
     "lng": -105.08946,
-    "review": "The Read Queen bookstore and cafe in Lafayette, CO is SUPER awesome and is situated in a cool small downtown area. Not only is it a bookstore, but it also has a lounge area, a game shop and an outdoor space to explore. Events include book clubs and storytimes - Don't forget to grab a yummy drink from the cafe to enjoy while browsing!",
+    "review": "The Read Queen bookstore and cafe in Lafayette, CO is SUPER awesome and is situated in a cool small downtown area. Not only is it a bookstore, but it also has a lounge area, a game shop and an outdoor space to explore. Events include book clubs and storytimes. Don't forget to grab a yummy drink from the cafe to enjoy while browsing!",
     "tags": [
       "games",
-      "coffee"
+      "coffee",
+      "cozy"
     ],
     "website": "https://thereadqueen.com/",
     "mapsLink": "https://www.google.com/maps/search/?api=1&query=The%20Read%20Queen%2C%20129%20N%20Harrison%20Ave%2C%20Lafayette%2C%20CO%2080026",
@@ -106,11 +106,15 @@
     "address": "2807 S Broadway, Englewood, CO 80113",
     "lat": 39.66556,
     "lng": -104.98816,
-    "review": "Denver's newest romance bookstore. Featuring a large selection, a great reading area and a full cafe with snacks and drinks. Some of my favorite book clubs meet here!",
+    "review": "A Denver romance bookstore with great disability representation. Featuring a large selection, a great reading area and a full cafe with snacks and drinks. Some of my favorite book clubs meet here!",
     "tags": [
       "coffee",
       "romance",
-      "book clubs"
+      "book clubs",
+      "third space",
+      "queer",
+      "disability friendly",
+      "cozy"
     ],
     "website": "https://www.goodgirlcafeandbookstore.com/",
     "mapsLink": "https://www.google.com/maps/search/?api=1&query=Good%20Girls%20Bookstore%20and%20Cafe%2C%202807%20S%20Broadway%2C%20Englewood%2C%20CO%2080113",
@@ -127,9 +131,11 @@
     "address": "2383 S Downing Street, Denver CO 80210",
     "lat": 39.67339,
     "lng": -104.97369,
-    "review": "New book store on Downing Street that just opened in October 2026. They offer both new and used books and also have a used books trade-in system. A great childrens section and lots of small curated tables rounds out a great new store to the Denver area.",
+    "review": "New bookstore on Downing Street that just opened in October 2026. They offer both new and used books and also have a used books trade-in system. A great children's section and lots of small curated tables round out a great new store in the Denver area.",
     "tags": [
-      "used books"
+      "used books",
+      "children",
+      "book clubs"
     ],
     "website": "https://www.slowpokebooks.com/",
     "mapsLink": "https://www.google.com/maps/search/?api=1&query=Slowpoke%20Books%2C%202383%20S%20Downing%20Street%2C%20Denver%20CO%2080210",
@@ -146,10 +152,15 @@
     "address": "232 Walnut Street Fort Collins, CO 80524",
     "lat": 40.58861,
     "lng": -105.07577,
-    "review": "Northern Colorado's Oldest Independent Bookstore",
+    "review": "Northern Colorado's Oldest Independent Bookstore. Old Town's crowning jewel in a cool historic firehouse. Knowledgeable staff with a wide selection of books. Great recommendations and best seller shelves. Parking can be difficult sometimes.",
     "tags": [
       "coffee",
-      "book clubs"
+      "book clubs",
+      "banned books",
+      "old town",
+      "historic",
+      "children",
+      "queer"
     ],
     "website": "https://oldfirehousebooks.com/",
     "mapsLink": "https://www.google.com/maps/search/?api=1&query=Old%20Fire%20House%20Books%2C%20232%20Walnut%20Street%20Fort%20Collins%2C%20CO%2080524",
@@ -166,7 +177,7 @@
     "address": "5505 W 20th Ave Ste 144 Edgewater, CO 80214",
     "lat": 39.74959242910378,
     "lng": -105.05733310377575,
-    "review": "Located inside the VERY cool Edgewater Public Market (which you should check out for the food court alone!), Edgewater books is a tiny little bookstore with a big personality. The first thing you'll find inside are signed books by local authors (a great sign), followed quickly by a friendly employee at the front desk. The books inside are a mix of used and new and are very tightly curated due to the limited space available. A great place to have a conversation about books.",
+    "review": "Located inside the VERY cool Edgewater Public Market (which you should check out for the food court alone!), Edgewater Books is a tiny little bookstore with a big personality. The first thing you'll find inside are signed books by local authors (a great sign), followed quickly by a friendly employee at the front desk. The books inside are a mix of used and new and are very tightly curated due to the limited space available. A great place to have a conversation about books.",
     "tags": [
       "used books"
     ],
@@ -185,12 +196,12 @@
     "address": "1700 N Humboldt St Denver, CO 80218",
     "lat": 39.78113,
     "lng": -104.96998,
-    "review": "An amazing third space, large book selection and full cafe/bar makes Denver Book Society one of the best stores in town. They host a ton of events and are a pillar of the book community. It really has a great enery inside and is easy to get lost in!",
+    "review": "An amazing third space, large book selection and full cafe/bar make Denver Book Society one of the best stores in town. They host a ton of events and are a pillar of the book community. It really has a great energy inside and is easy to get lost in!",
     "tags": [
       "coffee",
-      "wine",
-      "beer",
-      "book clubs"
+      "alcohol",
+      "book clubs",
+      "cozy"
     ],
     "website": "https://thedenverbooksociety.com/",
     "mapsLink": "https://www.google.com/maps/search/?api=1&query=Denver%20Book%20Society%2C%201700%20N%20Humboldt%20St%20Denver%2C%20CO%2080218",
@@ -207,7 +218,7 @@
     "address": "6655 Wadsworth Blvd. Arvada, CO 80003",
     "lat": 39.81755,
     "lng": -105.08274,
-    "review": "If you are a book, game or record nerd - this is the place for you! They do it all, buy/sell, used and new. One of my favorite places to hunt for board games, it also a great place to hunt for rare vintage paperbacks as well as pick up a new release.",
+    "review": "If you are a book, game or record nerd - this is the place for you! They do it all, buy/sell, used and new. One of my favorite places to hunt for board games, it's also a great place to hunt for rare vintage paperbacks as well as pick up a new release.",
     "tags": [
       "used books",
       "games",
@@ -223,19 +234,22 @@
   },
   {
     "id": "capital-hill-books",
-    "name": "Capital Hill Books",
+    "name": "Capitol Hill Books",
     "image": "/images/bookstores/capitalhillbooks.jpg",
     "address": "300 E Colfax Ave, Denver, CO 80203",
     "lat": 39.73989,
     "lng": -104.9834,
-    "review": "Great 'old library' vibes in this place - almost all used with a very eclectic selection. Big tall shelves and great organization",
+    "review": "An amazing used bookstore with vaulted ceilings and tall bookshelves to match. The most organized used bookstore around. Great 'old library' vibes in this place with eclectic choices and the best pricing.",
     "tags": [
-      "used books"
+      "used books",
+      "sci-fi",
+      "children"
     ],
     "website": "http://capitolhillbooks.com/",
     "mapsLink": "https://www.google.com/maps/search/?api=1&query=Capital%20Hill%20Books%2C%20300%20E%20Colfax%20Ave%2C%20Denver%2C%20CO%2080203",
     "sourceAliases": [
-      "Capital Hill Books"
+      "Capital Hill Books",
+      "Capitol Hill Books"
     ],
     "youtube": "https://www.youtube.com/shorts/P1Nd5THqfLk",
     "enabled": true
@@ -244,12 +258,13 @@
     "id": "shop-at-matter",
     "name": "Shop At Matter",
     "image": "/images/bookstores/shopatmatter.jpg",
-    "address": "2114 Market Street, Denver,co",
+    "address": "2114 Market Street, Denver, CO",
     "lat": 39.75465,
     "lng": -104.99162,
-    "review": "A black-and-woman-owned bookstore in a really cool area on Market street. Very focused on art, design and stationary products. Really fun place to find community and chat about books. Next door is a independent printing press shop and they work together, so you can find a lot of cool prints and zines here.",
+    "review": "A black-and-woman-owned bookstore in a really cool area on Market Street. Very focused on art, design and stationery products. Really fun place to find community and chat about books. Next door is an independent printing press shop and they work together, so you can find a lot of cool prints and zines here.",
     "tags": [
-      "book clubs"
+      "book clubs",
+      "queer"
     ],
     "website": "https://www.shopatmatter.com/",
     "mapsLink": "https://www.google.com/maps/search/?api=1&query=Shop%20At%20Matter%2C%202114%20Market%20Street%2C%20Denver%2Cco",
@@ -266,11 +281,12 @@
     "address": "3040 Blake Street Unit 110, Denver, Colorado 80205",
     "lat": 39.76429335498662,
     "lng": -104.98065472664217,
-    "review": "I love taking visitors to this store because its always such fun. They have a huge selection of romance books divided well into categories as well as a big local author section. Its a lot of fun just to read titles and giggle. Don't forget to check out the upstairs section for LGBTQ-specific books, or the hidden back room filled with sex toys. They have a really fun frequent shopper program where you fill out and old-school library card. Definitely a top pick in Denver's RINO neighborhood.",
+    "review": "I love taking visitors to this store because it's always such fun. They have a huge selection of romance books divided well into categories as well as a big local author section. It's a lot of fun just to read titles and giggle. Don't forget to check out the upstairs section for LGBTQ-specific books, or the hidden back room filled with sex toys. They have a really fun frequent shopper program where you fill out an old-school library card. Definitely a top pick in Denver's RiNo neighborhood.",
     "tags": [
       "romance",
       "book clubs",
-      "spicy"
+      "spicy",
+      "queer"
     ],
     "website": "https://spicylibrarian.com/",
     "mapsLink": "https://www.google.com/maps/search/?api=1&query=Spicy%20Librarian%2C%203040%20Blake%20Street%20Unit%20110%2C%20Denver%2C%20Colorado%2080205",
@@ -291,7 +307,8 @@
     "tags": [
       "used books",
       "coffee",
-      "book clubs"
+      "book clubs",
+      "cozy"
     ],
     "website": "https://havencoffeeandbooks.com/",
     "mapsLink": "https://www.google.com/maps/search/?api=1&query=Haven%20Coffee%20and%20Books%2C%201740%20S%20Buckley%20Rd%20Unit%209%20Aurora%2C%20CO%2080017",
@@ -308,10 +325,14 @@
     "address": "2085 S Holly St. Denver, CO 80222",
     "lat": 39.67911,
     "lng": -104.92238,
-    "review": "Fiercely independent since 1971.",
+    "review": "Fiercely independent since 1971 with amazing support for local teachers - you can go here to buy books off of teachers' wishlists without supporting Amazon. Awesome open seating to sit and read or play Mahjong. Multiple well-curated genres including science fiction, romance and the classics. Warm and inviting.",
     "tags": [
       "book clubs",
-      "storytime"
+      "children",
+      "third space",
+      "sci-fi",
+      "horror",
+      "games"
     ],
     "website": "https://thebookies.com/",
     "mapsLink": "https://www.google.com/maps/search/?api=1&query=The%20Bookies%2C%202085%20S%20Holly%20St.%20Denver%2C%20CO%2080222",
@@ -330,7 +351,8 @@
     "lng": -104.84737,
     "review": "A non-profit organization committed to supporting services and programs of the Aurora Public Library. Finds can be hit-or-miss but there is always someone willing to chit-chat behind the counter and something interesting to dig for.",
     "tags": [
-      "used books"
+      "used books",
+      "children"
     ],
     "website": "https://www.fapl.info/",
     "mapsLink": "https://www.google.com/maps/search/?api=1&query=Friends%20of%20the%20Aurora%20Public%20Library%2C%202243%20S%20Peoria%20St%20Aurora%2C%20CO%2080014",
@@ -350,8 +372,9 @@
     "review": "A Romance Bookstore & Bar",
     "tags": [
       "book clubs",
-      "wine",
-      "beer"
+      "alcohol",
+      "romance",
+      "cozy"
     ],
     "website": "https://www.theplottwistbookbar.com/",
     "mapsLink": "https://www.google.com/maps/search/?api=1&query=The%20Plot%20Twist%2C%20227%20West%20Oak%20Street%20Denton%2C%20TX%2076201",
@@ -368,9 +391,14 @@
     "address": "3483 S Broadway, Englewood, CO 80113",
     "lat": 39.65346,
     "lng": -104.98787,
-    "review": "Best Comic Book Shop",
+    "review": "A small book collection and a massive comic selection - ranging from classic superhero comics to manga to other art-based books. With a 3rd space in the basement and book/creative clubs for all! If you're going to stop in, I recommend going hungry and buying a piece of cake. It's incredible!",
     "tags": [
-      "comics"
+      "comics",
+      "coffee",
+      "cake",
+      "third space",
+      "queer",
+      "pinball"
     ],
     "website": "https://mutinycomics.com/",
     "mapsLink": "https://www.google.com/maps/search/?api=1&query=Mutiny%20Comics%20and%20Books%2C%203483%20S%20Broadway%2C%20Englewood%2C%20CO%2080113",
@@ -387,9 +415,11 @@
     "address": "4455 Grape St, Denver, CO 80216",
     "lat": 39.77793,
     "lng": -104.92475,
-    "review": "Dream Books is a company for recycling books that does most of their sales online, but they do have a small in-store selection. Their digital selection is HUGE though and if you find something you like on there, you can pick it up in-store. Take a peek in the back warehouse to see how extensive their collection really is!",
+    "review": "Dream Books is a company for recycling books that does most of their sales online, but they do have a small in-store selection. Their digital selection is HUGE though and if you find something you like on their website, you can pick it up in-store. Take a peek in the back warehouse to see how extensive their collection really is!",
     "tags": [
-      "used books"
+      "used books",
+      "children",
+      "online catalog"
     ],
     "website": "https://www.dreambooksco.com/",
     "mapsLink": "https://www.google.com/maps/search/?api=1&query=Dream%20Books%20Co.%2C%204455%20Grape%20St%2C%20Denver%2C%20CO%2080216",
@@ -406,9 +436,11 @@
     "address": "2376 W Main Street Littleton, CO 80120",
     "lat": 39.61355,
     "lng": -105.01568,
-    "review": "A Witchy bookstore in Littleton with a great vibe. Good place to pick up to current top 10 bestsellers with a good childrens section - plus crystals and other witchy needs!",
+    "review": "A witchy bookstore in Littleton with a great vibe. Good place to pick up the current top 10 bestsellers with a good children's section - plus crystals and other witchy needs!",
     "tags": [
-      "books"
+      "witchy",
+      "book clubs",
+      "children"
     ],
     "website": "https://www.spellbooksco.com/",
     "mapsLink": "https://www.google.com/maps/search/?api=1&query=Spell%20Books%2C%202376%20W%20Main%20Street%20Littleton%2C%20CO%2080120",
@@ -425,7 +457,7 @@
     "address": "1909 9th St #125, Boulder, CO 80302",
     "lat": 40.01618,
     "lng": -105.28379,
-    "review": "A woman-owned bookstore in Boulder Colorado which is recently opened! Focused on romance books and hosting community book-related events. Has a decent selection of books, stickers and gifts.",
+    "review": "A woman-owned bookstore in Boulder, Colorado, which recently opened! Focused on romance books and hosting community book-related events. Has a decent selection of books, stickers and gifts. Closing soon at the end of 2026, will still be available via online sales through bookshop.org. Hope they make the comeback they are dreaming of!",
     "tags": [
       "romance"
     ],
@@ -447,7 +479,9 @@
     "review": "Trident Booksellers & Cafe is a small independent, employee-owned bookstore & café and feels a lot like being in Europe. Great outdoor seating and overall vibe - very fun to wander around and browse.",
     "tags": [
       "coffee",
-      "books"
+      "pearl street",
+      "third space",
+      "book clubs"
     ],
     "website": "https://www.tridentcafe.com/",
     "mapsLink": "https://www.google.com/maps/search/?api=1&query=Trident%2C%20940%20Pearl%20St%2C%20Boulder%2C%20CO%2080302",
@@ -464,9 +498,11 @@
     "address": "316 S Broadway, Denver, CO 80209",
     "lat": 39.71069,
     "lng": -104.98734,
-    "review": "An Indie bookstore on Broadway which hosts multiple vendors each with their own small curated shelves so there is a lot of effort put in. Books are pricier than usual but its worth it for the excellent selection. The science fiction section is very large and there is also an interesting collection of rare and signed books.",
+    "review": "An indie bookstore on Broadway which hosts multiple vendors each with their own small curated shelves so there is a lot of effort put in. Books are pricier than usual but it's worth it for the excellent selection. The science fiction section is very large and there is also an interesting collection of rare and signed books.",
     "tags": [
-      "used books"
+      "used books",
+      "sci-fi",
+      "music"
     ],
     "website": "http://www.broadwaybookmall.com/",
     "mapsLink": "https://www.google.com/maps/search/?api=1&query=Broadway%20Book%20Mall%2C%20316%20S%20Broadway%2C%20Denver%2C%20CO%2080209",
@@ -483,11 +519,12 @@
     "address": "7700 W 44th Ave Ste 3, Wheat Ridge, CO 80033",
     "lat": 39.77603,
     "lng": -105.08287,
-    "review": "A new Denver bookstore, focused on tightly curated 'weird girl' fiction",
+    "review": "A new Denver bookstore, focused on tightly curated 'weird girl' fiction. Worth a stop in because if it is your thing, you just found your new favorite bookstore. If not, at least you saw a cool bookshop. Very niche selection but interesting!",
     "tags": [
       "curated",
-      "weird-girl",
-      "cute"
+      "weird fiction",
+      "queer",
+      "horror"
     ],
     "website": "https://www.corridor-bookstore.com/",
     "mapsLink": "https://www.google.com/maps/search/?api=1&query=Corridor%20Bookstore%2C%207700%20W%2044th%20Ave%20Ste%203%2C%20Wheat%20Ridge%2C%20CO%2080033",
@@ -503,12 +540,13 @@
     "address": "3316 Tejon St #104, Denver, CO 80211",
     "lat": 39.76357,
     "lng": -105.01075,
-    "review": "Opened on October 23, 2026. New books in the romance, horror, mystery, scifi categories in a cute personal space.",
+    "review": "Opened on October 23, 2026. New books in the romance, horror, mystery and sci-fi categories in a cute personal space. The ground floor has a lot of well-arranged bookshelves and the second story has a nice reading and events space. Parking can be an issue here, but it's worth the walk.",
     "tags": [
       "curated",
       "cozy",
-      "newly opened"
+      "third space"
     ],
+    "_note": "NOT wheelchair or movement disability friendly",
     "website": "https://www.tropesdenver.com/",
     "mapsLink": "https://www.google.com/maps/search/?api=1&query=Tropes%20Bookstore%2C%203316%20Tejon%20St%20%23104%2C%20Denver%2C%20CO%2080211",
     "sourceAliases": [
@@ -524,9 +562,11 @@
     "address": "119 E Mountain Ave Fort Collins, CO 80524",
     "lat": 40.58695,
     "lng": -105.07671,
-    "review": "Romance Bookstore with a non-fiction and children sections!",
+    "review": "Fort Collins' romance bookstore in Old Town that gets it right. With a small children's section to distract your kids and a non-fiction section to honor the women who have come before you who might have liked a spicy book as well. Stop by for a spot-on seasonal selection!",
     "tags": [
-      "book clubs"
+      "book clubs",
+      "romance",
+      "old town"
     ],
     "website": "https://cherryontopbookshop.com/",
     "mapsLink": "https://www.google.com/maps/search/?api=1&query=Cherry%20On%20Top%2C%20119%20E%20Mountain%20Ave%20Fort%20Collins%2C%20CO%2080524",
@@ -543,10 +583,12 @@
     "address": "113 Linden St, Fort Collins, CO 80524",
     "lat": 40.58735,
     "lng": -105.07641,
-    "review": "Bookstore on the square Located in Old Town Fort Collins and specializes in banned books. It has a very 'library' feel about it and has a moderate collection of books and gifts.",
+    "review": "Bookstore on the Square is located in Old Town Fort Collins and specializes in banned books. It has a very 'library' feel about it and has a moderate collection of books and gifts.",
     "tags": [
       "banned books",
-      "book clubs"
+      "book clubs",
+      "queer",
+      "old town"
     ],
     "website": "https://bookstoreonthesquare.blogspot.com/",
     "mapsLink": "https://www.google.com/maps/search/?api=1&query=Bookstore%20On%20The%20Square%2C%20113%20Linden%20St%2C%20Fort%20Collins%2C%20CO%2080524",
@@ -567,8 +609,11 @@
     "tags": [
       "book clubs",
       "coffee",
-      "coworking space",
-      "patio"
+      "coworking",
+      "patio",
+      "queer",
+      "third space",
+      "cozy"
     ],
     "website": "https://www.wolverinefarm.org/",
     "mapsLink": "https://www.google.com/maps/search/?api=1&query=Wolverine%20Farm%20Publick%20House%2C%20316%20Willow%20St.%20Fort%20Collins%2C%20CO%2080521",
@@ -585,7 +630,7 @@
     "address": "221 Perry St Ecclesia Market Castle Rock, CO 80104",
     "lat": 39.372133,
     "lng": -104.858996,
-    "review": "bookstore in an amazing thrid space.",
+    "review": "bookstore in an amazing third space.",
     "tags": [
       "events"
     ],
@@ -603,7 +648,7 @@
     "address": "720 Grand Avenue, Glenwood Springs, Colorado 81601",
     "lat": 39.54754,
     "lng": -107.32459,
-    "review": "An excellent selection of books with gift shop attetched.",
+    "review": "An excellent selection of books with gift shop attached.",
     "tags": [
       "books",
       "gifts"

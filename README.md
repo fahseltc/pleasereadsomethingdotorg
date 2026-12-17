@@ -215,6 +215,57 @@ Drop photos in straight from your phone; you don't need to resize them.
   the preview image when the link is shared (Facebook, iMessage, Bluesky, …).
   Pages without one use the site logo.
 
+### City and type pages (automatic)
+
+The site builds pages like **Independent bookstores in Denver, CO**, **Used
+bookstores on the Front Range**, and **Libraries in Boulder, CO** for you. You
+never create them: add a store or library with `npm run new:bookstore` /
+`new:library` and it appears on the right pages the next time the site builds.
+
+- **Where they come from.** The city is read from the address. The "type"
+  pages come from a bookstore's `tags` (for example `used books`, `coffee`,
+  `book clubs`, `romance`). Retyping a tag differently ("used" vs "used books")
+  splits it into two groups, so reuse the existing wording.
+- **Don't tag the city.** The city is read from the address, so a tag like
+  `denver` or `boulder` adds nothing (it used to clutter the library filter).
+  Use tags for what a place is or offers: `used books`, `coffee`, `makerspace`.
+  Keep them lowercase, with spaces instead of hyphens.
+- **Denver metro.** One extra page, **Independent bookstores in the Denver metro
+  area** (and the same for libraries), groups Denver with its suburbs, so a
+  town with only one or two places (Edgewater, Littleton, Wheat Ridge) still
+  appears on a page people search for. It groups the cards by city and links
+  each city that has its own page. Which cities count is the `REGIONS` list in
+  `src/lib/areas.ts`; add a suburb there, or add a second region (say a
+  "Boulder area"), and the page follows.
+- **When a page exists.** A page needs at least 3 places, so a one- or
+  two-store city gets no page until it grows. There is one level of pages: a
+  page per city (plus the Denver metro page) and a page per type. There are no
+  combined pages like "used bookstores in Denver". They're found under **Browse
+  by city** and **Browse by type** on `/bookstores/` (and **Browse by city** on
+  `/libraries/`), and from each store's "More bookstores in ..." box.
+- **Write your own intro (recommended).** Each page starts with a plain
+  sentence built from the data. A paragraph in your own voice does far more for
+  search. Add it to `src/data/areas.json`, keyed by the page's address:
+
+  ```json
+  {
+    "bookstores/in/boulder": {
+      "intro": [
+        "Boulder's bookstores cluster around Pearl Street...",
+        "A second paragraph if you like."
+      ]
+    },
+    "bookstores/tag/used-books": { "intro": "Where to find secondhand books..." }
+  }
+  ```
+
+  Keys look like `bookstores/in/denver`, `bookstores/in/denver-metro`,
+  `bookstores/tag/coffee`, `libraries/in/colorado-springs`. You can also set
+  `title` and `description` the same way.
+- **Name a new tag.** A new tag with 3+ stores gets a page titled
+  `Bookstores tagged "name"`. For a nicer heading (like "Bookstores with
+  coffee") add a line to `TAG_LABELS` in `src/lib/areas.ts`.
+
 ---
 
 ## Changing the look (theme)

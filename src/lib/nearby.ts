@@ -40,6 +40,14 @@ export function cityOf(address: string): string | null {
   return typeof city === 'string' && city ? city : null;
 }
 
+/** City and 2-letter state parsed from a one-line address. City is null if it can't be determined; state defaults to CO. */
+export function cityStateOf(address: string): { city: string | null; state: string } {
+  const a = parseAddress(address);
+  const city = typeof a.addressLocality === 'string' && a.addressLocality ? a.addressLocality : null;
+  const state = typeof a.addressRegion === 'string' && a.addressRegion ? a.addressRegion : 'CO';
+  return { city, state };
+}
+
 /**
  * Nearest other stores to `current`, closest first. Stores farther than
  * `maxMiles` are dropped so a lone store doesn't list something 200 miles away.

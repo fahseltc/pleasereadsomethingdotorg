@@ -23,6 +23,8 @@ src/
     events.astro           all upcoming events (month groups) + Event JSON-LD
     libraries.astro        library index (map + cards)
     libraries/[id].astro   per-library detail (mirrors bookstores/[id])
+    bookstores/in/[city].astro, bookstores/tag/[tag].astro, libraries/in/[city].astro
+                           generated city / type landing pages (see SEO section)
     404.astro              custom not-found page (emitted as dist/404.html)
   layouts/
     BaseLayout.astro       <html data-theme="classic">, nav, light/dark toggle, viewport meta
@@ -30,6 +32,7 @@ src/
     Map.astro              Leaflet + OSM map island (pinned CDN + SRI)
     BookstoreCard.astro    index/listing card
     NearbyStores.astro     "More <kind> in <city>" / "Nearby <kind>" list on detail pages
+    AreaPage.astro         shared layout for the generated city / type pages
     YouTube.astro          MDX embed: parses any YT url/id, shorts vs wide
   content/
     config.ts              content-collection SCHEMAS (bookstores + blog)
@@ -43,7 +46,8 @@ src/
     events.ts              aggregator bridge: map events -> store by sourceAliases
     jsonld.ts              schema.org JSON-LD builders + address parser (see SEO below)
     seo.ts                 snippet(): word-boundary meta-description trimming
-    nearby.ts              nearest-place ranking (haversine on lat/lng) + cityOf()
+    nearby.ts              nearest-place ranking (haversine on lat/lng) + cityOf() / cityStateOf()
+    areas.ts               derives the city / type landing pages from the collections
   styles/
     tokens.css             shared token NAMES + :root default
     global.css             base, mobile-first styles (reference tokens only)
@@ -129,7 +133,33 @@ scripts/
   (stores/libraries) and `heroImageAlt` (posts) with name/title defaults.
   Pages with a real photo pass it as `image` to BaseLayout (og:image +
   `summary_large_image`); `isPhoto()` filters out SVG placeholders.
-- **Not done yet:** area landing pages.
+- **Titles and descriptions:** store/library detail pages build them with
+  `bookstoreKind(tags)` + `placeSeoTitle/placeSeoDescription` in `lib/seo.ts`
+  ("Name: used bookstore and cafe in Aurora, CO"; description = what/where,
+  event count, then the review). `seoName()` strips internal two-letter branch
+  codes like "(EA)". `BaseLayout` drops the " — Please Read Something" suffix
+  when it would push a title past 65 characters.
+- **City / type / region pages:** `lib/areas.ts` `getAreas(kind)` derives them
+  from the collections (city from the address via `cityStateOf` in `nearby.ts`;
+  type from tags; region from the `REGIONS` list, currently just `denver-metro`
+  at `/<kind>/in/denver-metro/`, which groups several cities and is skipped
+  unless it has MIN_PLACES places in 2+ cities). City pages inside a region link
+  up to it and get a region level in their breadcrumbs. `NearbyStores` takes a
+  `links` list ("See all N ... in <city>" and "... in the Denver metro area").
+  Threshold: `MIN_PLACES = 3`. One level of pages only: there are deliberately
+  NO combined city + type pages (user decision). Bookstores get city, region and
+  type pages; libraries get city and region pages only (their tags are mostly
+  place names). Routes:
+  `pages/bookstores/in/[city].astro`, `pages/bookstores/tag/[tag].astro`,
+  `pages/libraries/in/[city].astro`; all render `components/AreaPage.astro`
+  (map, cards, upcoming events at those places, related posts, links to other
+  pages, ItemList + BreadcrumbList JSON-LD). Optional hand-written intro/title/
+  description per page in `src/data/areas.json` (key `<kind>/<slug>`). Tag
+  wording is used verbatim, so `TAG_LABELS` in areas.ts names the common ones.
+  Index pages link to them ("Browse by ..."), and `NearbyStores` links to the
+  city page. They enter the sitemap automatically.
+- **Not done yet:** hand-written city/type intros, a `/book-clubs/` hub, and the
+  "near me" page.
 
 ## Cross-cutting patterns & conventions
 

@@ -406,3 +406,51 @@ main {
   clip: rect(0 0 0 0);
   white-space: nowrap;
 }
+
+/* A row of link pills (city / type lists on the generated area pages). Unlike
+   .cluster, it resets the <ul> bullets and padding that otherwise sit on top of
+   the neighboring link. */
+.link-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.link-list li {
+  margin: 0;
+}
+.link-list a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.5rem; /* comfortable tap target on phones */
+  padding: 0.25em 0.9em;
+  border: var(--card-border);
+  border-radius: 999px;
+  background: var(--color-surface);
+  font-size: var(--text-sm);
+  text-decoration: none;
+}
+.link-list a:hover,
+.link-list a:focus-visible {
+  border-color: var(--color-accent);
+}
+.link-list .link-list__count {
+  margin-left: 0.4em;
+  color: var(--color-muted);
+}
+
+/* The main photo on a store / library / post page. Centered, because the page
+   sets each photo's real width, and photos narrower than the column would
+   otherwise sit against the left edge. */
+.detail-photo {
+  display: block;
+  margin-inline: auto;
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+}
+.detail-photo--bordered {
+  border: var(--card-border);
+}

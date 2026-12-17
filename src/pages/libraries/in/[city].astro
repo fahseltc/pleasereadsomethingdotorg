@@ -1,0 +1,14 @@
+---
+import type { GetStaticPaths } from 'astro';
+import AreaPage from '../../../components/AreaPage.astro';
+import { getAreas } from '../../../lib/areas';
+
+// /libraries/in/<city>/ (see lib/areas.ts).
+export const getStaticPaths = (async () => {
+  const areas = await getAreas('libraries');
+  return areas.map((area) => ({ params: { city: area.param }, props: { area } }));
+}) satisfies GetStaticPaths;
+
+const { area } = Astro.props;
+---
+<AreaPage area={area} />

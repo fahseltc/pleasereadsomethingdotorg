@@ -21,7 +21,10 @@ interface Props {
 const { title, description, image, ogType = 'website', jsonLd, noindex = false } = Astro.props;
 const jsonLdItems = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 const siteName = 'Please Read Something';
-const fullTitle = title === siteName ? title : `${title} — ${siteName}`;
+// Google shows roughly the first 60 characters of a title, so the brand suffix is
+// dropped when it would push a descriptive title past that.
+const withSuffix = `${title} — ${siteName}`;
+const fullTitle = title === siteName || withSuffix.length > 65 ? title : withSuffix;
 
 // SEO: every page gets a description (site default as fallback), a canonical
 // URL on the production origin, and Open Graph / Twitter share tags.

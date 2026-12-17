@@ -1,0 +1,128 @@
+{
+  "_readme": "Optional hand-written text for the generated city and type pages. Each key below is a page address without slashes at the ends (bookstores/in/boulder is the page /bookstores/in/boulder/). Fill in 'intro' (one string, or a list of paragraphs) to replace the plain generated sentence. 'title' and 'description' are optional and replace the search-result title and description. A blank intro is ignored, so unfilled pages keep their generated text. Keys starting with an underscore are ignored. A slot for a tag with fewer than 3 stores is ignored until a third store has that tag, then its page appears and your intro is used.",
+  "_example bookstores/in/boulder": {
+    "intro": [
+      "Boulder's three bookstores are all within about a third of a mile of each other. Boulder Bookstore (1107 Pearl) and Trident, an employee-owned bookstore and cafe (940 Pearl), are both on Pearl Street, and The Romance Section is on 9th Street.",
+      "A second paragraph is optional. It's a good place for what you'd tell a friend visiting for a day: which shop to start with, where to get coffee, how to string them together."
+    ],
+    "title": "Independent bookstores in Boulder, CO",
+    "description": "Boulder Bookstore, Trident and The Romance Section: three independent bookstores within walking distance of each other."
+  },
+  "bookstores/in/denver-metro": {
+    "intro": ""
+  },
+  "bookstores/in/aurora": {
+    "intro": ""
+  },
+  "bookstores/in/boulder": {
+    "intro": "Boulder and books - they even sound alike. Don't just check out the bookstores, but look through the libraries as well. Boulder is a well-read town; you should be able to find your readers. Be warned though, they might want to read a book and climb a mountain at the same time. We do not recommend this."
+  },
+  "bookstores/in/denver": {
+    "intro": "The Denver-proper bookstores run the gamut of the new and the old. From used books only to new books only. Places where you can either get a drink or pretend you're in a library. Enter at your wallet's own risk."
+  },
+  "bookstores/in/fort-collins": {
+    "intro": "Fort Collins is a very walkable city - please use our map to design your own personal bookstore crawl. Might we recommend you hit a brewery or coffee shop in the area as well?"
+  },
+  "bookstores/tag/book-clubs": {
+    "intro": "We've vetted these bookstores - they each offer multiple different book clubs to take part in. If you are looking for a book club to join, check out these stores - OR - your local library!"
+  },
+  "bookstores/tag/coffee": {
+    "intro": "A book is best paired with a coffee or tea. Just don't spill it on the books. These bookstores will help you stay caffeinated while you explore other worlds through the pages of a book."
+  },
+  "bookstores/tag/romance": {
+    "intro": "The newest trend in bookstores. Where you can find inspiration for your particular fetish in amazing books or experiment in your fantasies."
+  },
+  "bookstores/tag/used-books": {
+    "intro": "Used books: it doesn't have to be new to be new to you! Used books are an excellent way to build your library without stealing from a library."
+  },
+  "bookstores/tag/queer": {
+    "intro": "You are safe here, you are welcome here."
+  },
+  "bookstores/tag/children": {
+    "intro": ""
+  },
+  "bookstores/tag/cozy": {
+    "intro": ""
+  },
+  "bookstores/tag/games": {
+    "intro": ""
+  },
+  "bookstores/tag/old-town": {
+    "intro": ""
+  },
+  "bookstores/tag/sci-fi": {
+    "intro": ""
+  },
+  "bookstores/tag/third-space": {
+    "intro": ""
+  },
+  "bookstores/tag/alcohol": {
+    "intro": ""
+  },
+  "bookstores/tag/banned-books": {
+    "intro": ""
+  },
+  "bookstores/tag/cake": {
+    "intro": ""
+  },
+  "bookstores/tag/comics": {
+    "intro": ""
+  },
+  "bookstores/tag/coworking": {
+    "intro": ""
+  },
+  "bookstores/tag/curated": {
+    "intro": ""
+  },
+  "bookstores/tag/disability-friendly": {
+    "intro": ""
+  },
+  "bookstores/tag/historic": {
+    "intro": ""
+  },
+  "bookstores/tag/horror": {
+    "intro": ""
+  },
+  "bookstores/tag/music": {
+    "intro": ""
+  },
+  "bookstores/tag/online-catalog": {
+    "intro": ""
+  },
+  "bookstores/tag/patio": {
+    "intro": ""
+  },
+  "bookstores/tag/pearl-street": {
+    "intro": ""
+  },
+  "bookstores/tag/pinball": {
+    "intro": ""
+  },
+  "bookstores/tag/spicy": {
+    "intro": ""
+  },
+  "bookstores/tag/weird-fiction": {
+    "intro": ""
+  },
+  "bookstores/tag/witchy": {
+    "intro": ""
+  },
+  "libraries/in/denver-metro": {
+    "intro": ""
+  },
+  "libraries/in/boulder": {
+    "intro": ""
+  },
+  "libraries/in/centennial": {
+    "intro": ""
+  },
+  "libraries/in/colorado-springs": {
+    "intro": ""
+  },
+  "libraries/in/denver": {
+    "intro": ""
+  },
+  "libraries/in/fort-collins": {
+    "intro": ""
+  }
+}
