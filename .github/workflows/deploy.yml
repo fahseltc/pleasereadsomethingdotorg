@@ -184,6 +184,27 @@ jobs:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
         run: npm run build
 
+      # --- Sitemap <lastmod> (best-effort) ---
+      # @astrojs/sitemap writes no dates, so scripts/sitemap-lastmod.mjs adds
+      # one per page: the day its built HTML last changed. The previous hashes
+      # and dates live in the Actions cache. If this fails, the sitemap just
+      # stays without dates. Independent of the IndexNow steps below.
+      - name: Restore sitemap lastmod manifest
+        uses: actions/cache/restore@v4
+        with:
+          path: .lastmod-cache/manifest.json
+          key: sitemap-lastmod-${{ github.run_id }}
+          restore-keys: sitemap-lastmod-
+      - name: Add lastmod to sitemap
+        id: lastmod
+        continue-on-error: true
+        run: node scripts/sitemap-lastmod.mjs
+      - name: Save sitemap lastmod manifest
+        if: steps.lastmod.outcome == 'success'
+        uses: actions/cache/save@v4
+        with:
+          path: .lastmod-cache/manifest.json
+          key: sitemap-lastmod-${{ github.run_id }}
       # --- IndexNow (Bing etc.): work out which pages changed (best-effort) ---
       # Compares hashes of the built pages with the last announced set (kept in
       # the Actions cache). The `indexnow` job below submits them after deploy.
