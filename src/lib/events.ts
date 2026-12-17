@@ -30,6 +30,8 @@ export interface AggregatorEvent {
   soldOut?: boolean | null;
   /** Open seats/spots when the source gives a count, else null/absent. */
   seatsRemaining?: number | null;
+  /** Labels the aggregator adds ("book-club", "library", "free", "registration", ...). */
+  tags?: string[];
 }
 
 interface EventsFile {
@@ -136,6 +138,36 @@ export function matchStoreForEvent(
     }
   }
   return bestId;
+}
+
+/**
+ * Like matchStoreForEvent, but returns null when more than one place ties for the
+ * best match. A library system shares one source name across many branches, so a
+ * tie means the event doesn't say which branch, and guessing a branch's address
+ * would be wrong.
+ */
+export function matchUniquePlace(event: AggregatorEvent, places: StoreRef[]): string | null {
+  const haystack = `${event.source ?? ''} ${event.location ?? ''}`.toLowerCase();
+  let bestLen = 0;
+  let bestIds: string[] = [];
+  for (const place of places) {
+    const aliases = place.sourceAliases ?? [];
+    if (!matchesStore(event, aliases, place.name)) continue;
+    const matchLen = Math.max(
+      0,
+      ...[...aliases, place.name]
+        .map((s) => s.toLowerCase().trim())
+        .filter((n) => n && haystack.includes(n))
+        .map((n) => n.length)
+    );
+    if (matchLen > bestLen) {
+      bestLen = matchLen;
+      bestIds = [place.id];
+    } else if (matchLen === bestLen) {
+      bestIds.push(place.id);
+    }
+  }
+  return bestIds.length === 1 ? bestIds[0] : null;
 }
 
 /** Lowercase URL-safe slug for analytics paths ("Boulder Public Library" -> "boulder-public-library"). */

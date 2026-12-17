@@ -25,3 +25,6 @@ npm-debug.log*
 
 # untouched originals saved by scripts/optimize-images.mjs (safe to delete)
 image-originals/
+
+.indexnow/
+.indexnow-cache/

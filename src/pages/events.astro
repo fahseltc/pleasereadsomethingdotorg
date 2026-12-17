@@ -5,6 +5,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import {
   allUpcomingEvents,
   matchStoreForEvent,
+  matchUniquePlace,
   eventClickAttrs,
   type AggregatorEvent,
 } from '../lib/events';
@@ -76,14 +77,33 @@ function formatTime(e: AggregatorEvent): string {
 // Structured data (JSON-LD): breadcrumbs + one Event per listed event. A matched
 // indexed store supplies the venue name/address; otherwise the feed's text is used.
 const storeById = new Map((await getCollection('bookstores')).map((s) => [s.data.id, s.data]));
+// Libraries too, so a library's events carry its real address and photo. A library
+// system shares one source name across many branches; matchUniquePlace returns nothing
+// when the event doesn't say which branch, rather than guessing one.
+const libraries = (await getCollection('libraries')).filter((l) => l.data.enabled);
+const libraryById = new Map(libraries.map((l) => [l.data.id, l.data]));
+const libraryRefs = libraries.map((l) => ({ id: l.data.id, name: l.data.name, sourceAliases: l.data.sourceAliases }));
 const ld = [
   breadcrumbJsonLd([{ name: 'Events', path: '/events' }]),
   ...events.map((e) => {
     const id = storeIdFor.get(e);
     const s = id ? storeById.get(id) : undefined;
+    if (s) {
+      return eventJsonLd(e, {
+        type: 'BookStore', name: s.name, address: s.address, path: `/bookstores/${s.id}`,
+        image: s.image, website: s.website,
+      });
+    }
+    const libId = matchUniquePlace(e, libraryRefs);
+    const l = libId ? libraryById.get(libId) : undefined;
     return eventJsonLd(
       e,
-      s ? { type: 'BookStore', name: s.name, address: s.address, path: `/bookstores/${s.id}` } : null,
+      l
+        ? {
+            type: 'Library', name: l.name, address: l.address, path: `/libraries/${l.id}`,
+            image: l.image, website: l.website,
+          }
+        : null,
     );
   }),
 ];

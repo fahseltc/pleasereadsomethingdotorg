@@ -80,7 +80,7 @@ const ldPath = `/bookstores/${d.id}`;
 const ld = [
   placeJsonLd('BookStore', d, ldPath),
   breadcrumbJsonLd([{ name: 'Bookstores', path: '/bookstores' }, { name: d.name, path: ldPath }]),
-  ...events.map((e) => eventJsonLd(e, { type: 'BookStore', name: d.name, address: d.address, path: ldPath })),
+  ...events.map((e) => eventJsonLd(e, { type: 'BookStore', name: d.name, address: d.address, path: ldPath, image: d.image, website: d.website })),
 ];
 ---
 <BaseLayout title={seoTitle} description={seoDescription} jsonLd={ld} image={isPhoto(d.image) ? d.image : undefined}>

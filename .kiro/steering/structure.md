@@ -113,8 +113,11 @@ scripts/
   (`article` for posts), `jsonLd` (object or array).
 - **Structured data:** `lib/jsonld.ts` builds BookStore/Library (address split
   into a PostalAddress by `parseAddress`, plus geo), Article (links its
-  store/library via `about`), Event (venue from a matched store, else the
-  feed's text), BreadcrumbList, and WebSite/Organization on the home page. Pages
+  store/library via `about`), Event (venue from a matched store or a UNIQUELY
+  matched library, else the feed's text, else just the city when the source name
+  contains one; plus organizer = source, image = the venue photo, offers only for
+  events the feed tags `free`; endDate/performer only if the feed has them, which
+  it mostly doesn't, and nothing is invented), BreadcrumbList, and WebSite/Organization on the home page. Pages
   build it from fields they already have, so no extra authoring is needed.
   `parseAddress` uses a `CITIES` list for addresses with no comma before the
   city; add new cities there. Reviews/ratings are deliberately NOT marked up.

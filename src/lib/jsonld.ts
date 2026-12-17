@@ -154,20 +154,44 @@ export function articleJsonLd(
   return ld;
 }
 
+/** A Front Range city named in some text ("Aurora Public Library" -> "Aurora"), or null. */
+function cityInText(text: string | undefined | null): string | null {
+  if (!text) return null;
+  const lower = text.toLowerCase();
+  return CITIES.find((c) => lower.includes(c.toLowerCase())) ?? null;
+}
+
+interface EventVenue {
+  type: 'BookStore' | 'Library';
+  name: string;
+  address: string;
+  path: string;
+  /** The place's photo path (used as the event image) and website (the organizer's URL). */
+  image?: string;
+  website?: string;
+}
+
 /**
- * Event markup. `venue` is the matched indexed store (gives a real address);
- * otherwise the feed's free-text location (or its source name) is used.
+ * Event markup. `venue` is the matched indexed store or library (gives a real address,
+ * a photo and a website); otherwise the feed's free-text location (or its source name)
+ * is used. Optional fields are only added when the feed actually supports them, so
+ * nothing is invented: no price unless the event is tagged free, no end time unless
+ * the feed has one, no performer (the feed has none).
  */
-export function eventJsonLd(
-  e: AggregatorEvent,
-  venue?: { type: 'BookStore' | 'Library'; name: string; address: string; path: string } | null,
-): Json {
+export function eventJsonLd(e: AggregatorEvent, venue?: EventVenue | null): Json {
+  const sourceCity = cityInText(e.source);
   const place: Json = venue
     ? { '@type': 'Place', name: venue.name, url: abs(venue.path), address: parseAddress(venue.address) }
     : {
         '@type': 'Place',
         name: e.location || e.source || 'Colorado Front Range',
-        address: e.location || undefined,
+        // The feed's own text, else just the city when the source names one
+        // ("Aurora Public Library" is in Aurora), else nothing.
+        address: e.location
+          ? e.location
+          : sourceCity
+            ? { '@type': 'PostalAddress', addressLocality: sourceCity, addressRegion: 'CO', addressCountry: 'US' }
+            : undefined,
       };
   const ld: Json = {
     '@context': 'https://schema.org',
@@ -179,11 +203,32 @@ export function eventJsonLd(
     location: place,
   };
   if (e.end) ld.endDate = e.end;
-  if (e.description) ld.description = e.description;
+  // A plain sentence from known facts when the source gave no description.
+  ld.description =
+    e.description ||
+    `${e.title}${venue ? ` at ${venue.name}` : e.location ? ` at ${e.location}` : ''}${e.source && !venue ? `, from ${e.source}` : ''}.`;
   if (e.url) ld.url = e.url;
+  if (e.source) {
+    ld.organizer = {
+      '@type': 'Organization',
+      name: e.source,
+      ...(venue?.website ? { url: venue.website } : {}),
+    };
+  }
+  // The venue's own photo, when we have one (never a placeholder).
+  if (venue?.image && !/\.svg$/i.test(venue.image) && !/placeholder/i.test(venue.image)) ld.image = abs(venue.image);
+  // Offers only for events the feed tags "free": that is the one price we know.
+  if ((e.tags ?? []).includes('free')) {
+    ld.offers = {
+      '@type': 'Offer',
+      price: 0,
+      priceCurrency: 'USD',
+      availability: e.soldOut === true ? 'https://schema.org/SoldOut' : 'https://schema.org/InStock',
+      ...(e.url ? { url: e.url } : {}),
+    };
+  }
   return ld;
 }
-
 /** Serialize for a <script type="application/ld+json"> body (safe against "</script>"). */
 export function serializeJsonLd(data: Json | Json[]): string {
   return JSON.stringify(data).replace(/</g, '\\u003c');

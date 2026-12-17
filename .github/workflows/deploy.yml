@@ -184,6 +184,26 @@ jobs:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
         run: npm run build
 
+      # --- IndexNow (Bing etc.): work out which pages changed (best-effort) ---
+      # Compares hashes of the built pages with the last announced set (kept in
+      # the Actions cache). The `indexnow` job below submits them after deploy.
+      - name: Restore last IndexNow manifest
+        uses: actions/cache/restore@v4
+        with:
+          path: .indexnow-cache/manifest.json
+          key: indexnow-manifest-${{ github.run_id }}
+          restore-keys: indexnow-manifest-
+      - name: Find changed pages for IndexNow
+        id: indexnow_prepare
+        continue-on-error: true
+        run: node scripts/indexnow.mjs prepare
+      - name: Upload IndexNow changes
+        if: steps.indexnow_prepare.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: indexnow
+          path: .indexnow/
+          include-hidden-files: true
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
@@ -199,3 +219,35 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
+  # Announce changed pages to Bing and other IndexNow engines. Runs after the
+  # deploy so the pages are live when crawlers fetch them. Best-effort: nothing
+  # depends on this job, so a failure here never affects the deploy.
+  indexnow:
+    needs: deploy
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+      - name: Setup Node
+        uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - name: Download IndexNow changes
+        uses: actions/download-artifact@v4
+        with:
+          name: indexnow
+          path: .indexnow
+      - name: Submit changed URLs
+        run: node scripts/indexnow.mjs submit
+      # Only after a successful submit, remember this build's hashes, so a
+      # failed submit is retried (as "changed") on the next run.
+      - name: Stage manifest for cache
+        run: |
+          mkdir -p .indexnow-cache
+          cp .indexnow/manifest.json .indexnow-cache/manifest.json
+      - name: Save IndexNow manifest
+        uses: actions/cache/save@v4
+        with:
+          path: .indexnow-cache/manifest.json
+          key: indexnow-manifest-${{ github.run_id }}
