@@ -82,7 +82,7 @@ If it ever says someone else changed the site, run `npm run update` first, then
 ### Hiding a store or library (without deleting it)
 
 ```bash
-npm run disable:bookstore -- <store-id>      # removes its pin + card
+npm run disable:bookstore -- <store-id>      # removes its pin, card AND its own page
 npm run enable:bookstore  -- <store-id>      # brings it back
 npm run disable:library   -- <library-id>    # same, for libraries
 npm run enable:library    -- <library-id>
@@ -125,7 +125,8 @@ A bookstore record looks like this (`src/content/bookstores.json`):
 }
 ```
 
-- `enabled: false` hides the store from the map and index without deleting it.
+- `enabled: false` hides the store from the map and index, and its own page is
+  not built (so it's gone from search and the sitemap), without deleting the entry.
 - An **enabled** store must have real `lat`/`lng` numbers, or the site won't
   build (this is a safety check so you never publish a broken pin).
 - The home page's "Latest indie bookstores" section shows the most recently

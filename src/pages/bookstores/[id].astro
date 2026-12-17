@@ -17,7 +17,9 @@ import SoldOutBadge from '../../components/SoldOutBadge.astro';
 import { BOOKSTORE_COLOR } from '../../lib/map-colors';
 
 export const getStaticPaths = (async () => {
-  const stores = await getCollection('bookstores');
+  // A disabled store (enabled: false) gets no page at all: it isn't built, isn't in
+  // the sitemap, and can't be indexed. Set it back to true to bring the page back.
+  const stores = (await getCollection('bookstores')).filter((s) => s.data.enabled);
   return stores.map((store) => ({
     params: { id: store.data.id },
     props: { store },

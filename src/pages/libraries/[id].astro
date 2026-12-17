@@ -16,7 +16,9 @@ import { nearbyStores } from '../../lib/nearby';
 import { LIBRARY_COLOR } from '../../lib/map-colors';
 
 export const getStaticPaths = (async () => {
-  const libraries = await getCollection('libraries');
+  // A disabled library (enabled: false) gets no page at all: it isn't built, isn't in
+  // the sitemap, and can't be indexed. Set it back to true to bring the page back.
+  const libraries = (await getCollection('libraries')).filter((l) => l.data.enabled);
   return libraries.map((library) => ({
     params: { id: library.data.id },
     props: { library },

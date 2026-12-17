@@ -25,7 +25,7 @@ on GitHub Pages. Built so a non-technical author can add content with plain
   (`lat`/`lng`, pre-geocoded at authoring time), the review, address,
   tags, and `sourceAliases` (see the aggregator bridge).
 - **`enabled` flag:** the map/index toggle. `enabled: false` hides a store (no
-  pin, no card) without deleting it — e.g. a closed shop, or one still missing
+  pin, no card, and no detail page: it isn't built or in the sitemap) without deleting it — e.g. a closed shop, or one still missing
   coordinates. Enabled stores MUST have numeric `lat`/`lng` (build-enforced).
 - **Blog post `bookstore` field:** optional reference to a store `id`. Present =
   cross-linked both ways; absent = standalone post that still lists.

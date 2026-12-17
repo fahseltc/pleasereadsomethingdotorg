@@ -17,7 +17,7 @@ const placeByPostId = new Map<string, { name: string; href: string }>();
 for (const post of posts) {
   if (post.data.bookstore) {
     const store = await getEntry('bookstores', post.data.bookstore.id);
-    if (store) {
+    if (store?.data.enabled) {
       placeByPostId.set(post.id, {
         name: store.data.name,
         href: withBase(`/bookstores/${store.data.id}`),
@@ -25,7 +25,7 @@ for (const post of posts) {
     }
   } else if (post.data.library) {
     const lib = await getEntry('libraries', post.data.library.id);
-    if (lib) {
+    if (lib?.data.enabled) {
       placeByPostId.set(post.id, {
         name: lib.data.name,
         href: withBase(`/libraries/${lib.data.id}`),

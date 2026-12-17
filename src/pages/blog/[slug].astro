@@ -28,13 +28,13 @@ let place: { name: string; href: string } | null = null;
 let about: { type: 'BookStore' | 'Library'; name: string; path: string } | null = null;
 if (post.data.bookstore) {
   const store = await getEntry('bookstores', post.data.bookstore.id);
-  if (store) {
+  if (store?.data.enabled) {
     place = { name: store.data.name, href: withBase(`/bookstores/${store.data.id}`) };
     about = { type: 'BookStore', name: store.data.name, path: `/bookstores/${store.data.id}` };
   }
 } else if (post.data.library) {
   const lib = await getEntry('libraries', post.data.library.id);
-  if (lib) {
+  if (lib?.data.enabled) {
     place = { name: lib.data.name, href: withBase(`/libraries/${lib.data.id}`) };
     about = { type: 'Library', name: lib.data.name, path: `/libraries/${lib.data.id}` };
   }
