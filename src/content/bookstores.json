@@ -661,5 +661,24 @@
       "Alpenglow Books & Gifts"
     ],
     "enabled": true
+  },
+  {
+    "id": "poor-rihards-book-shoppe",
+    "name": "Poor Rihard's Book Shoppe",
+    "image": "/images/bookstores/poorrichards.jpg",
+    "address": "19402 E Mainstreet # 5 Parker, CO 80138",
+    "lat": 39.5182,
+    "lng": -104.76335,
+    "review": "A tucked away bookstore in Parker, Co with wide selection of new and used books.",
+    "tags": [
+      "used",
+      "cozy"
+    ],
+    "website": "https://www.poorrichardsbookshoppe.com/",
+    "mapsLink": "https://www.google.com/maps/search/?api=1&query=Poor%20Rihard's%20Book%20Shoppe%2C%2019402%20E%20Mainstreet%20%23%205%20Parker%2C%20CO%2080138",
+    "sourceAliases": [
+      "Poor Rihard's Book Shoppe"
+    ],
+    "enabled": true
   }
 ]
