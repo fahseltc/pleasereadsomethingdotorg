@@ -533,6 +533,7 @@
     "sourceAliases": [
       "Corridor Bookstore"
     ],
+    "youtube": "https://www.youtube.com/shorts/o6D_GsW_Kgo",
     "enabled": true
   },
   {
@@ -641,6 +642,7 @@
     "sourceAliases": [
       "Sudden Fiction Books"
     ],
+    "youtube": "https://www.youtube.com/shorts/GPNstaa-9iU",
     "enabled": true
   },
   {
@@ -663,21 +665,21 @@
     "enabled": true
   },
   {
-    "id": "poor-rihards-book-shoppe",
-    "name": "Poor Rihard's Book Shoppe",
+    "id": "poor-richards-book-shoppe",
+    "name": "Poor Richard's Book Shoppe",
     "image": "/images/bookstores/poorrichards.jpg",
     "address": "19402 E Mainstreet # 5 Parker, CO 80138",
     "lat": 39.5182,
     "lng": -104.76335,
-    "review": "A tucked away bookstore in Parker, Co with wide selection of new and used books.",
+    "review": "A tucked away bookstore in Parker, CO, with a wide selection of new and used books.",
     "tags": [
-      "used",
+      "used books",
       "cozy"
     ],
     "website": "https://www.poorrichardsbookshoppe.com/",
-    "mapsLink": "https://www.google.com/maps/search/?api=1&query=Poor%20Rihard's%20Book%20Shoppe%2C%2019402%20E%20Mainstreet%20%23%205%20Parker%2C%20CO%2080138",
+    "mapsLink": "https://www.google.com/maps/search/?api=1&query=Poor%20Richard's%20Book%20Shoppe%2C%2019402%20E%20Mainstreet%20%23%205%20Parker%2C%20CO%2080138",
     "sourceAliases": [
-      "Poor Rihard's Book Shoppe"
+      "Poor Richard's Book Shoppe"
     ],
     "enabled": true
   }
