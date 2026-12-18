@@ -141,33 +141,46 @@ export function matchStoreForEvent(
 }
 
 /**
- * Like matchStoreForEvent, but returns null when more than one place ties for the
- * best match. A library system shares one source name across many branches, so a
- * tie means the event doesn't say which branch, and guessing a branch's address
- * would be wrong.
+ * How far ahead the site's event lists look: this many whole calendar months (the
+ * current month plus the next ones). Venues rarely post further out, so later months
+ * are sparse. Shared by /events and the book clubs page so they never disagree.
  */
-export function matchUniquePlace(event: AggregatorEvent, places: StoreRef[]): string | null {
-  const haystack = `${event.source ?? ''} ${event.location ?? ''}`.toLowerCase();
-  let bestLen = 0;
-  let bestIds: string[] = [];
-  for (const place of places) {
-    const aliases = place.sourceAliases ?? [];
-    if (!matchesStore(event, aliases, place.name)) continue;
-    const matchLen = Math.max(
-      0,
-      ...[...aliases, place.name]
-        .map((s) => s.toLowerCase().trim())
-        .filter((n) => n && haystack.includes(n))
-        .map((n) => n.length)
-    );
-    if (matchLen > bestLen) {
-      bestLen = matchLen;
-      bestIds = [place.id];
-    } else if (matchLen === bestLen) {
-      bestIds.push(place.id);
+export const EVENT_WINDOW_MONTHS = 4;
+
+/** Midnight on the 1st of the first month NOT shown (local time; CI builds in America/Denver). */
+export function eventWindowEnd(now: Date = new Date()): Date {
+  return new Date(now.getFullYear(), now.getMonth() + EVENT_WINDOW_MONTHS, 1);
+}
+
+/**
+ * Which library an event is at, only when we can be sure. A library system posts all
+ * its branches under one source name ("Boulder Public Library") and often gives no
+ * location, so matching on the source alone would pin every event to whichever branch
+ * holds that name as an alias (the Main library), which is a guess. So a library is
+ * chosen only when:
+ *   1. the event's own location text names it (the longest unique match wins), or
+ *   2. the source name is exactly that library's name (a single-branch library).
+ * Otherwise null: the caller shows the source name and doesn't claim a branch.
+ */
+export function matchLibraryForEvent(event: AggregatorEvent, libraries: StoreRef[]): string | null {
+  const location = (event.location ?? '').toLowerCase();
+  if (location) {
+    let bestLen = 0;
+    let bestIds: string[] = [];
+    for (const lib of libraries) {
+      const needles = [...(lib.sourceAliases ?? []), lib.name].map((s) => s.toLowerCase().trim()).filter(Boolean);
+      const len = Math.max(0, ...needles.filter((n) => location.includes(n)).map((n) => n.length));
+      if (len === 0) continue;
+      if (len > bestLen) { bestLen = len; bestIds = [lib.id]; }
+      else if (len === bestLen) bestIds.push(lib.id);
     }
+    if (bestIds.length === 1) return bestIds[0];
+    if (bestIds.length > 1) return null;
   }
-  return bestIds.length === 1 ? bestIds[0] : null;
+  const source = (event.source ?? '').toLowerCase().trim();
+  if (!source) return null;
+  const exact = libraries.filter((l) => l.name.toLowerCase().trim() === source);
+  return exact.length === 1 ? exact[0].id : null;
 }
 
 /** Lowercase URL-safe slug for analytics paths ("Boulder Public Library" -> "boulder-public-library"). */

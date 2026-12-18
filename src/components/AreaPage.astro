@@ -12,7 +12,16 @@ import LibraryCard from './LibraryCard.astro';
 import Map, { type MapPin } from './Map.astro';
 import { withBase } from '../lib/url';
 import { BOOKSTORE_COLOR, LIBRARY_COLOR } from '../lib/map-colors';
-import { upcomingEventsForStore, eventClickAttrs, type AggregatorEvent } from '../lib/events';
+import {
+  allUpcomingEvents,
+  eventClickAttrs,
+  eventWindowEnd,
+  EVENT_WINDOW_MONTHS,
+  matchLibraryForEvent,
+  matchStoreForEvent,
+  upcomingEventsForStore,
+  type AggregatorEvent,
+} from '../lib/events';
 import { abs, breadcrumbJsonLd } from '../lib/jsonld';
 import { areaCopy, eventFilterFor, getAreas, regionOfCity, slugify, type Area, type PlaceEntry } from '../lib/areas';
 import { cityStateOf } from '../lib/nearby';
@@ -61,7 +70,58 @@ if (eventFilter) {
   events.length = 0;
   events.push(...kept);
 }
-const shownEvents = events.slice(0, eventFilter ? 15 : 8);
+
+// What the "Upcoming" list shows: each event with a label for where it is, and a link
+// when that place has a page on this site.
+interface Listed {
+  e: AggregatorEvent;
+  label: string;
+  href?: string;
+}
+let listed: Listed[] = events.map(({ e, place }) => ({
+  e,
+  label: place.data.name,
+  href: withBase(`/${area.kind}/${place.data.id}`),
+}));
+// A page that opts in (book clubs) lists matching events from EVERY venue in the feed,
+// not just the places on this page: libraries and venues we don't list are where most
+// book clubs happen. Limited to the same next-few-months window as /events.
+if (eventFilter?.allVenues) {
+  const [allStores, allLibraries] = await Promise.all([getCollection('bookstores'), getCollection('libraries')]);
+  const refs = (list: { data: { id: string; name: string; enabled: boolean; sourceAliases: string[] } }[]) =>
+    list.filter((x) => x.data.enabled).map((x) => ({ id: x.data.id, name: x.data.name, sourceAliases: x.data.sourceAliases }));
+  const storeRefs = refs(allStores);
+  const libraryRefs = refs(allLibraries);
+  const nameOf = (list: { data: { id: string; name: string } }[], id: string) => list.find((x) => x.data.id === id)?.data.name ?? id;
+  const end = eventWindowEnd();
+  const seenFeed = new Set<string>();
+  listed = [];
+  for (const e of await allUpcomingEvents()) {
+    if (!eventFilter.test(e) || new Date(e.start) >= end) continue;
+    const key = `${e.source}|${e.title}|${e.start}`;
+    if (seenFeed.has(key)) continue;
+    seenFeed.add(key);
+    const storeId = matchStoreForEvent(e, storeRefs);
+    const libraryId = storeId ? null : matchLibraryForEvent(e, libraryRefs);
+    if (storeId) listed.push({ e, label: nameOf(allStores, storeId), href: withBase(`/bookstores/${storeId}`) });
+    else if (libraryId) listed.push({ e, label: nameOf(allLibraries, libraryId), href: withBase(`/libraries/${libraryId}`) });
+    else listed.push({ e, label: venueLabel(e) });
+  }
+}
+// Where an unmatched event is. Usually the feed's source name (a library system, a
+// shop), but a ticketing platform such as Eventbrite isn't a venue, so use the venue
+// named in the event's own location text ("Fiction Beer Company — 7101 East Colfax...").
+function venueLabel(e: AggregatorEvent): string {
+  if (/eventbrite|meetup|luma/i.test(e.source ?? '') && e.location) {
+    const venue = e.location.split(' — ')[0].trim();
+    // A bare street address ("2100 S Corona St") isn't a venue name.
+    if (venue && !/^\d/.test(venue)) return venue;
+  }
+  return e.source ?? 'Front Range';
+}
+const visibleCount = eventFilter ? 15 : 8;
+const shownEvents = listed.slice(0, visibleCount);
+const moreEvents = eventFilter?.allVenues ? listed.slice(visibleCount) : [];
 
 // Blog posts about any of these places.
 const ids = new Set(area.places.map((p) => p.data.id));
@@ -69,7 +129,7 @@ const posts = (await getCollection('blog'))
   .filter((p) => !p.data.draft && ids.has((isStore ? p.data.bookstore : p.data.library)?.id ?? ''))
   .sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
 
-const copy = areaCopy(area, events.length);
+const copy = areaCopy(area, listed.length);
 
 // Links to the rest of the generated pages.
 const all = await getAreas(area.kind);
@@ -190,8 +250,14 @@ const fmtDate = (iso: string) =>
     shownEvents.length > 0 && (
       <section class="section">
         <h2>{eventFilter?.heading ?? 'Upcoming events'}</h2>
+        {eventFilter?.allVenues && (
+          <p class="small muted">
+            Every one we know of across the Front Range for the next {EVENT_WINDOW_MONTHS} months, from bookstores,
+            libraries and other venues. Click a title for the host's own page.
+          </p>
+        )}
         <ul class="stack">
-          {shownEvents.map(({ e, place }) => (
+          {shownEvents.map(({ e, label, href }) => (
             <li>
               {e.url ? (
                 <a href={e.url} {...eventClickAttrs(e, 'area')} target="_blank" rel="noopener noreferrer">
@@ -202,14 +268,36 @@ const fmtDate = (iso: string) =>
               )}
               <span class="muted small">
                 {' '}
-                — {fmtDate(e.start)} at <a href={withBase(`/${area.kind}/${place.data.id}`)}>{place.data.name}</a>
+                — {fmtDate(e.start)} at {href ? <a href={href}>{label}</a> : label}
               </span>
             </li>
           ))}
         </ul>
+        {moreEvents.length > 0 && (
+          <details class="more-events">
+            <summary>Show {moreEvents.length} more</summary>
+            <ul class="stack">
+              {moreEvents.map(({ e, label, href }) => (
+                <li>
+                  {e.url ? (
+                    <a href={e.url} {...eventClickAttrs(e, 'area')} target="_blank" rel="noopener noreferrer">
+                      {e.title}
+                    </a>
+                  ) : (
+                    e.title
+                  )}
+                  <span class="muted small">
+                    {' '}
+                    — {fmtDate(e.start)} at {href ? <a href={href}>{label}</a> : label}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </details>
+        )}
         <p class="small">
-          {events.length > shownEvents.length && (
-            <>{events.length - shownEvents.length} more at these places. </>
+          {!eventFilter?.allVenues && listed.length > shownEvents.length && (
+            <>{listed.length - shownEvents.length} more at these places. </>
           )}
           <a href={withBase('/events')}>See all Front Range book events →</a>
         </p>

@@ -5,7 +5,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import {
   allUpcomingEvents,
   matchStoreForEvent,
-  matchUniquePlace,
+  matchLibraryForEvent,
+  eventWindowEnd,
   eventClickAttrs,
   type AggregatorEvent,
 } from '../lib/events';
@@ -15,19 +16,15 @@ import SoldOutBadge from '../components/SoldOutBadge.astro';
 // Upcoming book events across the Front Range, soonest first. Events come
 // from the book-events-aggregator feed via `npm run sync:events`.
 //
-// The page shows MONTHS_SHOWN whole calendar months: the current month plus the
-// next ones (e.g. built in December -> December through March). Anything later
-// is left off; venues rarely post that far ahead, so those months are sparse.
-// The nightly rebuild rolls the window forward. Store/library pages still list
-// all of their own upcoming events.
-const MONTHS_SHOWN = 4;
+// The page shows EVENT_WINDOW_MONTHS whole calendar months (lib/events.ts): the
+// current month plus the next ones (e.g. built in December -> December through
+// March). Anything later is left off; venues rarely post that far ahead, so those
+// months are sparse. The nightly rebuild rolls the window forward. Store/library
+// pages still list all of their own upcoming events.
 // Safety net against a runaway feed only, not a display limit; keep it well
 // above the real volume (~250), or the last months silently lose events.
 const MAX_EVENTS = 1000;
-const today = new Date();
-// Midnight on the 1st of the first month NOT shown (local time; CI builds in
-// America/Denver).
-const windowEnd = new Date(today.getFullYear(), today.getMonth() + MONTHS_SHOWN, 1);
+const windowEnd = eventWindowEnd();
 const lastShownMonth = new Date(windowEnd.getFullYear(), windowEnd.getMonth() - 1, 1)
   .toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
 const events = (await allUpcomingEvents())
@@ -78,8 +75,9 @@ function formatTime(e: AggregatorEvent): string {
 // indexed store supplies the venue name/address; otherwise the feed's text is used.
 const storeById = new Map((await getCollection('bookstores')).map((s) => [s.data.id, s.data]));
 // Libraries too, so a library's events carry its real address and photo. A library
-// system shares one source name across many branches; matchUniquePlace returns nothing
-// when the event doesn't say which branch, rather than guessing one.
+// system shares one source name across many branches; matchLibraryForEvent returns nothing
+// unless the event itself names the branch (or the source is that one library), rather
+// than guessing one.
 const libraries = (await getCollection('libraries')).filter((l) => l.data.enabled);
 const libraryById = new Map(libraries.map((l) => [l.data.id, l.data]));
 const libraryRefs = libraries.map((l) => ({ id: l.data.id, name: l.data.name, sourceAliases: l.data.sourceAliases }));
@@ -94,7 +92,7 @@ const ld = [
         image: s.image, website: s.website,
       });
     }
-    const libId = matchUniquePlace(e, libraryRefs);
+    const libId = matchLibraryForEvent(e, libraryRefs);
     const l = libId ? libraryById.get(libId) : undefined;
     return eventJsonLd(
       e,

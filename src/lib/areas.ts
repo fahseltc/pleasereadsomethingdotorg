@@ -86,6 +86,12 @@ export interface TagEventFilter {
   plural: string;
   /** Heading above the list. */
   heading: string;
+  /**
+   * List matching events from EVERY venue in the feed (libraries and venues that
+   * aren't on this page's list too), limited to the next EVENT_WINDOW_MONTHS months.
+   * Without it, only events at the places the page lists are shown.
+   */
+  allVenues?: boolean;
 }
 
 // Titles: "Book Club", "Book Group", "Reading Club", "Readers' Club", "Book Chat", "Literary Salon"...
@@ -101,6 +107,7 @@ const TAG_EVENT_FILTERS: Record<string, TagEventFilter> = {
     singular: 'book club',
     plural: 'book clubs',
     heading: 'Upcoming book clubs',
+    allVenues: true,
   },
 };
 
@@ -370,7 +377,10 @@ export function areaCopy(area: Area, eventCount: number): { intro: string[]; des
   if (eventCount > 0) {
     const filter = eventFilterFor(area);
     const noun = filter ? (eventCount === 1 ? filter.singular : filter.plural) : eventCount === 1 ? 'event' : 'events';
-    generated.push(`${eventCount} upcoming ${noun} ${eventCount === 1 ? 'is' : 'are'} listed at ${n === 1 ? 'this place' : 'these places'}.`);
+    const where = filter?.allVenues
+      ? 'from bookstores, libraries and other venues around the Front Range'
+      : n === 1 ? 'at this place' : 'at these places';
+    generated.push(`${eventCount} upcoming ${noun} ${eventCount === 1 ? 'is' : 'are'} listed ${where}.`);
   }
 
   // Blank entries (an unfilled template) count as absent, so the generated text still shows.

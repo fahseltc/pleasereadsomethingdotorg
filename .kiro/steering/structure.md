@@ -163,6 +163,14 @@ scripts/
   city page. They enter the sitemap automatically. A type page can narrow its
   "Upcoming events" list with `TAG_EVENT_FILTERS` (areas.ts; currently only
   `book clubs`, matching title/description text like "book club" or "book group").
+  A filter with `allVenues: true` (book clubs) lists matching events from EVERY
+  venue in the feed, not just the places on the page, within the shared
+  `EVENT_WINDOW_MONTHS` (4) window from lib/events.ts (also used by /events). First
+  15 show, the rest sit behind a "Show N more" `<details>`. Events are tied to a
+  store/library page only when sure (`matchStoreForEvent`, `matchLibraryForEvent`:
+  the event's own location names the library, or the source IS that one library);
+  otherwise the source name or the Eventbrite-style venue from the location text is
+  shown as plain text.
 - **Not done yet:** hand-written city/type intros, a `/book-clubs/` hub, and the
   "near me" page.
 
